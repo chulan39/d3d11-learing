@@ -1,0 +1,122 @@
+*** Begin Patch
+*** Update File: Project1\Window.h
+@@
+-        WindowClass() noexcept;
++        WindowClass();
+*** End Patch
+
+*** Begin Patch
+*** Update File: Project1\Window.cpp
+@@
+ Window::WindowClass::WindowClass() noexcept
+	:
+	hInst(GetModuleHandle(nullptr))
+ {
+	 WNDCLASSEX wc = { 0 };
+	 wc.cbSize = sizeof(wc);
+	 wc.style = CS_OWNDC;
+	 wc.lpfnWndProc = HandleMsgSetup;
+	 wc.cbClsExtra = 0;
+	 wc.cbWndExtra = 0;
+-    wc.hInstance = GetInstance();
+-    wc.hIcon = nullptr;
+-    wc.hCursor = nullptr;
+-    wc.hbrBackground = nullptr;
++    wc.hInstance = hInst;
++    // 填充常用资源，避免运行时意外行为
++    wc.hIcon = LoadIcon(nullptr, IDI_APPLICATION);
++    wc.hCursor = LoadCursor(nullptr, IDC_ARROW);
++    wc.hbrBackground = reinterpret_cast<HBRUSH>(COLOR_WINDOW + 1);
+	 wc.lpszClassName = GetName();
+	 wc.hIconSm = nullptr;
+-    RegisterClassEx(&wc);
++    if (!RegisterClassEx(&wc))
++    {
++        // 无法使用 noexcept 构造器抛出，已在头文件中移除 noexcept
++        throw Exception(__LINE__, L"Window.cpp", HRESULT_FROM_WIN32(GetLastError()));
++    }
+ }
+@@
+ Window::Window(int width, int height, const wchar_t* name) noexcept
+ {
+@@
+	hWnd = CreateWindow(
+		WindowClass::GetName(),name,
+		WS_CAPTION|WS_MINIMIZEBOX|WS_SYSMENU,
+		CW_USEDEFAULT,CW_USEDEFAULT,wr.right-wr.left,wr.bottom-wr.top,
+		nullptr,nullptr,WindowClass::GetInstance(),this
+	);
+-
+-	ShowWindow(hWnd, SW_SHOWDEFAULT);
++
++	if (hWnd == nullptr)
++	{
++		throw Exception(__LINE__, L"Window.cpp", HRESULT_FROM_WIN32(GetLastError()));
++	}
++
++	ShowWindow(hWnd, SW_SHOWDEFAULT);
+ }
+@@
+ Window::~Window()
+ {
+-    DestroyWindow(hWnd);
++    if (hWnd)
++    {
++        DestroyWindow(hWnd);
++    }
+ }
+@@
+ LRESULT WINAPI Window::HandleMsgThunk(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept
+ {
+-    Window* const pWnd = reinterpret_cast<Window*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
+-    return pWnd->HandleMsg(hWnd, msg, wParam, lParam);
++    Window* const pWnd = reinterpret_cast<Window*>(GetWindowLongPtr(hWnd, GWLP_USERDATA));
++    if (pWnd)
++    {
++        return pWnd->HandleMsg(hWnd, msg, wParam, lParam);
++    }
++    return DefWindowProc(hWnd, msg, wParam, lParam);
+ }
+*** End Patch
+
+*** Begin Patch
+*** Update File: Project1\ChiliException.cpp
+@@
+ #include "ChiliException.h"
+ #include <sstream>
++// 使用 Windows API 做正确的宽->窄字符转换
++#include <Windows.h>
+@@
+ const char* ChiliException::what() const noexcept
+ {
+	 std::ostringstream oss;
+-    // 将宽字符转换为窄字符
+-    std::string fileStr(file.begin(), file.end());
+-    std::wstring typeWide = GetType();
+-    std::string typeStr(typeWide.begin(), typeWide.end());
+-
+-    oss << typeStr << std::endl
+-        << "[File]" << fileStr << std::endl
+-        << "[Line]" << line;
++    // 使用 WideCharToMultiByte 做可靠转换（支持非 ASCII 路径）
++    int fileLen = WideCharToMultiByte(CP_UTF8, 0, file.c_str(), -1, nullptr, 0, nullptr, nullptr);
++    std::string fileStr;
++    if (fileLen > 0)
++    {
++        fileStr.resize(fileLen - 1);
++        WideCharToMultiByte(CP_UTF8, 0, file.c_str(), -1, &fileStr[0], fileLen, nullptr, nullptr);
++    }
++
++    const wchar_t* typeWide = GetType();
++    int typeLen = WideCharToMultiByte(CP_UTF8, 0, typeWide, -1, nullptr, 0, nullptr, nullptr);
++    std::string typeStr;
++    if (typeLen > 0)
++    {
++        typeStr.resize(typeLen - 1);
++        WideCharToMultiByte(CP_UTF8, 0, typeWide, -1, &typeStr[0], typeLen, nullptr, nullptr);
++    }
++
++    oss << typeStr << std::endl
++        << "[File]" << fileStr << std::endl
++        << "[Line]" << line;
+*** End Patch
