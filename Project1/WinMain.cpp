@@ -4,10 +4,28 @@
 int CALLBACK WinMain(
 	HINSTANCE hInstance,
 	HINSTANCE hPrevInstance,
-	LPSTR     IpCmdLine,
+	PWSTR     lpCmdLine,
 	int		  nCmdShow)
 {
 	Window wnd( 800, 300, L"Donkey Fart Box");
+
+		return msg.wParam;
+	}
+	catch (const ChiliException& e)
+	{
+		MessageBoxA(nullptr, e.what(), e.GetType(), MB_OK | MB_ICONEXCLAMATION);
+	}
+	catch (const std::exception& e)
+	{
+		MessageBoxA(nullptr, e.what(), "Standard Exception", MB_OK | MB_ICONEXCLAMATION);
+	}
+	catch (...)
+	{
+		MessageBoxA(nullptr, "No details available", "Unknown Exception", MB_OK | MB_ICONEXCLAMATION);
+	}
+
+	return -1;
+	/*Window wnd(800, 300, L"Donkey Fart Box");
 
 	//message pump
 	MSG msg;

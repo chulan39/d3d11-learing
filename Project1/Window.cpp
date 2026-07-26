@@ -39,7 +39,7 @@ HINSTANCE Window::WindowClass::GetInstance() noexcept
 }
 
 //Window Stuff
-Window::Window(int width, int height, const wchar_t* name) noexcept
+Window::Window(int width, int height, const wchar_t* name)
 {
 	//calculate window size based on desired client region size
 	RECT wr;
@@ -48,6 +48,9 @@ Window::Window(int width, int height, const wchar_t* name) noexcept
 	wr.top = 100;
 	wr.bottom = height + wr.top;
 	AdjustWindowRect(&wr, WS_CAPTION | WS_MINIMIZEBOX | WS_SYSMENU, FALSE);
+
+	//throw
+
 	//creat window&get hWnd
 	hWnd = CreateWindow(
 		WindowClass::GetName(),name,
