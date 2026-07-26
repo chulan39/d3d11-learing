@@ -1,16 +1,30 @@
 #include "window.h"
 
 //windows GUI³ÌÐòÈë¿Ú
-int CALLBACK WinMain(
+int CALLBACK wWinMain(
 	HINSTANCE hInstance,
 	HINSTANCE hPrevInstance,
 	PWSTR     lpCmdLine,
 	int		  nCmdShow)
 {
-	Window wnd( 800, 300, L"Donkey Fart Box");
+	try
+	{
+		Window wnd( 800, 300, L"Donkey Fart Box");
+		MSG msg;
+		BOOL gResult;
+		while ((gResult = GetMessage(&msg, nullptr, 0, 0)) > 0)
+		{
+			TranslateMessage(&msg);
+			DispatchMessage(&msg);
+		}
 
+		if (gResult == -1)
+		{
+			return -1;
+		}
 		return msg.wParam;
 	}
+
 	catch (const ChiliException& e)
 	{
 		MessageBoxA(nullptr, e.what(), e.GetType(), MB_OK | MB_ICONEXCLAMATION);
@@ -24,7 +38,6 @@ int CALLBACK WinMain(
 		MessageBoxA(nullptr, "No details available", "Unknown Exception", MB_OK | MB_ICONEXCLAMATION);
 	}
 
-	return -1;
 	/*Window wnd(800, 300, L"Donkey Fart Box");
 
 	//message pump
@@ -41,5 +54,5 @@ int CALLBACK WinMain(
 		return -1;
 	}
 	
-	return msg.wParam;
+	return msg.wParam;*/
 }
