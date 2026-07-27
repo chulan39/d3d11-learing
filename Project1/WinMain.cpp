@@ -10,12 +10,17 @@ int CALLBACK wWinMain(
 	try
 	{
 		Window wnd( 800, 300, L"Donkey Fart Box");
+
 		MSG msg;
 		BOOL gResult;
 		while ((gResult = GetMessage(&msg, nullptr, 0, 0)) > 0)
 		{
 			TranslateMessage(&msg);
 			DispatchMessage(&msg);
+			if (wnd.kbd.KeyIsPressed(VK_MENU))
+			{
+				MessageBoxA(nullptr, "Someting happon!", "Space Key Was Pressed", MB_OK | MB_ICONEXCLAMATION);
+			}
 		}
 
 		if (gResult == -1)
