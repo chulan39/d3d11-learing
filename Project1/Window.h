@@ -3,6 +3,7 @@
 #include "ChiliException.h"
 #include "keyboard.h"
 #include "Mouse.h"
+#include <optional>
 
 class Window
 {
@@ -41,6 +42,7 @@ public:
 	Window(const Window&) = delete;
 	Window& operator=(const Window&) = delete;
 	void SetTitle(const std::wstring& title);
+	static std::optional<int> ProcessMessage();//可以处理所有窗口信息，而非一个，同时又quit就退出，无quit就返回空
 private:
 	static LRESULT CALLBACK HandleMsgSetup(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
 	static LRESULT CALLBACK HandleMsgThunk(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;

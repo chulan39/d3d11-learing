@@ -87,6 +87,23 @@ void Window::SetTitle(const std::wstring& title)
 	}
 }
 
+std::optional<int>Window::ProcessMessage()
+{
+	MSG msg;
+	while (PeekMessage(&msg, nullptr, 0, 0, PM_REMOVE))//peekmessage有消息就处理，无消息就返回
+	{
+		//peekmessage不会主动检测是否为quit
+		if (msg.message == WM_QUIT)
+		{
+			return msg.wParam;
+		}
+
+		TranslateMessage(&msg);//将键盘消息翻译为字符消息
+		DispatchMessage(&msg);//将消息分发给窗口
+	}
+	return {};
+}
+
 LRESULT WINAPI Window::HandleMsgSetup(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept
 {
 	if (msg == WM_NCCREATE)

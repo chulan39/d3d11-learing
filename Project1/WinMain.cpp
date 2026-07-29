@@ -1,4 +1,4 @@
-#include "window.h"
+#include "App.h"
 #include <sstream>
 
 //windows GUI程序入口
@@ -10,55 +10,7 @@ int CALLBACK wWinMain(
 {
 	try
 	{
-		Window wnd( 800, 300, L"Donkey Fart Box");
-
-		MSG msg;
-		BOOL gResult;
-		while ((gResult = GetMessage(&msg, nullptr, 0, 0)) > 0)
-		{
-			TranslateMessage(&msg);
-			DispatchMessage(&msg);
-
-			static int k = 0;
-			while (!wnd.mouse.IsEmpty())//检测鼠标按键
-			{
-				const auto e = wnd.mouse.Read();
-				std::wostringstream oss;
-				switch (e.GetType())
-				{
-				/*case Mouse::Event::Type::Leave:
-					wnd.SetTitle(L"Gone!");
-					break;
-				case Mouse::Event::Type::Move:
-					std::wostringstream oss;
-					oss << L"Mouse Position:(" << e.GetPosX() << L"," << e.GetPosY() << L")";
-					wnd.SetTitle(oss.str());
-					break;*/
-				case Mouse::Event::Type::WheelUp:
-					oss << L"up:" << ++k;
-					wnd.SetTitle(oss.str());
-					break;
-				case Mouse::Event::Type::WheelDown:
-					oss << L"Dn:" << --k;
-					wnd.SetTitle(oss.str());
-					break;
-				case Mouse::Event::Type::WheelPress:
-					wnd.SetTitle(L"middle!");
-					break;
-				}
-			}
-
-			if (wnd.kbd.KeyIsPressed(VK_MENU))//检测键盘输入
-			{
-				MessageBoxA(nullptr, "Someting happon!", "Space Key Was Pressed", MB_OK | MB_ICONEXCLAMATION);
-			}
-		}
-
-		if (gResult == -1)
-		{
-			return -1;
-		}
-		return msg.wParam;
+		return App{}.Go();
 	}
 
 	catch (const ChiliException& e)
@@ -73,6 +25,7 @@ int CALLBACK wWinMain(
 	{
 		MessageBoxA(nullptr, "No details available", "Unknown Exception", MB_OK | MB_ICONEXCLAMATION);
 	}
+	return -1;
 
 	/*Window wnd(800, 300, L"Donkey Fart Box");
 
