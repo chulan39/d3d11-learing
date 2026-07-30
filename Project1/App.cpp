@@ -21,8 +21,7 @@ int App::Go()
 //处理每一帧的游戏逻辑
 void App::DoFrame()
 {
-	const float t = timer.Peek();
-	std::wostringstream oss;
-	oss << L"Time elapsed:" << std::setprecision(1)<<std::fixed<<t<<L"s";
-	wnd.SetTitle(oss.str());
+	const float c = sin(timer.Peek()) / 2.0f + 0.5f;
+	wnd.Gfx().ClearBuffer(c, c, 1.0f);
+	wnd.Gfx().EndFrame();
 }
