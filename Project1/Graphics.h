@@ -2,6 +2,7 @@
 #include "ChiliWin.h"
 #include "ChiliException.h"
 #include <d3d11.h>
+#include <wrl.h>
 #include <vector>
 #include <string>
 #include "DxgiInfoManager.h"
@@ -40,15 +41,16 @@ public:
 	Graphics(HWND hWnd);
 	Graphics(const Graphics&) = delete;//禁止拷贝构造
 	Graphics& operator=(const Graphics&) = delete;//禁止拷贝赋值
-	~Graphics();
+	~Graphics()=default;
 	void EndFrame();
 	void ClearBuffer(float red, float green, float blue) noexcept;
 private:
 #ifndef NDEBUG
 	DxgiInfoManager infoManager;
 #endif
-	ID3D11Device* pDevice = nullptr;
-	IDXGISwapChain* pSwap = nullptr;
-	ID3D11DeviceContext* pContext = nullptr;
-	ID3D11RenderTargetView* pTarget = nullptr;
+	//使用智能指针使用结束后指针自动释放，不需要额外写释放代码
+	Microsoft::WRL::ComPtr<ID3D11Device> pDevice;
+	Microsoft::WRL::ComPtr<IDXGISwapChain> pSwap;
+	Microsoft::WRL::ComPtr<ID3D11DeviceContext> pContext;
+	Microsoft::WRL::ComPtr<ID3D11RenderTargetView> pTarget;
 };
