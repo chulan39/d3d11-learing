@@ -6,6 +6,7 @@
 #include <vector>
 #include <string>
 #include "DxgiInfoManager.h"
+#include "HRESULTTranslator.h"
 
 class Graphics
 {
@@ -29,6 +30,16 @@ public:
 		HRESULT hr;
 		std::string info;
 	};
+	class InfoException :public Exception
+	{
+	public:
+		InfoException(int line, const char* file, std::vector<std::string> infoMsgs) noexcept;
+		const char* what() const noexcept override;
+		const char* GetType() const noexcept override;
+		std::string GetErrorInfo() const noexcept;
+	private:
+		std::string info;
+	};
 	class DeviceRemovedException : public HrException
 	{
 		using HrException::HrException;
@@ -44,13 +55,15 @@ public:
 	~Graphics()=default;
 	void EndFrame();
 	void ClearBuffer(float red, float green, float blue) noexcept;
+	//绘制三角形
+	void DrawTestTriangle();
 private:
 #ifndef NDEBUG
 	DxgiInfoManager infoManager;
 #endif
 	//使用智能指针使用结束后指针自动释放，不需要额外写释放代码
-	Microsoft::WRL::ComPtr<ID3D11Device> pDevice;
+	Microsoft::WRL::ComPtr<ID3D11Device> pDevice;//分配内存和创建资源
 	Microsoft::WRL::ComPtr<IDXGISwapChain> pSwap;
-	Microsoft::WRL::ComPtr<ID3D11DeviceContext> pContext;
+	Microsoft::WRL::ComPtr<ID3D11DeviceContext> pContext;//发布渲染命令
 	Microsoft::WRL::ComPtr<ID3D11RenderTargetView> pTarget;
 };

@@ -1,0 +1,69 @@
+#include "HRESULTTranslator.h"
+
+std::string HRESULTTranslator::Translate(HRESULT hr) noexcept
+{
+    switch (hr)
+    {
+        // DXGI 常见错误
+    case DXGI_ERROR_DEVICE_HUNG:              return "DXGI_ERROR_DEVICE_HUNG";
+    case DXGI_ERROR_DEVICE_REMOVED:           return "DXGI_ERROR_DEVICE_REMOVED";
+    case DXGI_ERROR_DEVICE_RESET:             return "DXGI_ERROR_DEVICE_RESET";
+    case DXGI_ERROR_DRIVER_INTERNAL_ERROR:    return "DXGI_ERROR_DRIVER_INTERNAL_ERROR";
+    case DXGI_ERROR_INVALID_CALL:             return "DXGI_ERROR_INVALID_CALL";
+    case DXGI_ERROR_WAS_STILL_DRAWING:        return "DXGI_ERROR_WAS_STILL_DRAWING";
+    case DXGI_ERROR_FRAME_STATISTICS_DISJOINT:return "DXGI_ERROR_FRAME_STATISTICS_DISJOINT";
+    case DXGI_ERROR_GRAPHICS_VIDPN_SOURCE_IN_USE: return "DXGI_ERROR_GRAPHICS_VIDPN_SOURCE_IN_USE";
+    case DXGI_ERROR_MORE_DATA:                return "DXGI_ERROR_MORE_DATA";
+    case DXGI_ERROR_NONEXCLUSIVE:             return "DXGI_ERROR_NONEXCLUSIVE";
+    case DXGI_ERROR_NOT_CURRENTLY_AVAILABLE:  return "DXGI_ERROR_NOT_CURRENTLY_AVAILABLE";
+    case DXGI_ERROR_NOT_FOUND:                return "DXGI_ERROR_NOT_FOUND";
+    case DXGI_ERROR_REMOTE_CLIENT_DISCONNECTED: return "DXGI_ERROR_REMOTE_CLIENT_DISCONNECTED";
+    case DXGI_ERROR_REMOTE_OUTOFMEMORY:       return "DXGI_ERROR_REMOTE_OUTOFMEMORY";
+    case DXGI_ERROR_ACCESS_LOST:              return "DXGI_ERROR_ACCESS_LOST";
+    case DXGI_ERROR_WAIT_TIMEOUT:             return "DXGI_ERROR_WAIT_TIMEOUT";
+    case DXGI_ERROR_SESSION_DISCONNECTED:     return "DXGI_ERROR_SESSION_DISCONNECTED";
+    case DXGI_ERROR_RESTRICT_TO_OUTPUT_STALE: return "DXGI_ERROR_RESTRICT_TO_OUTPUT_STALE";
+    case DXGI_ERROR_CANNOT_PROTECT_CONTENT:   return "DXGI_ERROR_CANNOT_PROTECT_CONTENT";
+    case DXGI_ERROR_ACCESS_DENIED:            return "DXGI_ERROR_ACCESS_DENIED";
+    case DXGI_ERROR_NAME_ALREADY_EXISTS:      return "DXGI_ERROR_NAME_ALREADY_EXISTS";
+    case DXGI_ERROR_SDK_COMPONENT_MISSING:    return "DXGI_ERROR_SDK_COMPONENT_MISSING";
+    case DXGI_ERROR_UNSUPPORTED:              return "DXGI_ERROR_UNSUPPORTED";
+    case DXGI_ERROR_CACHE_FULL:               return "DXGI_ERROR_CACHE_FULL";
+    case DXGI_ERROR_CACHE_HASH_COLLISION:     return "DXGI_ERROR_CACHE_HASH_COLLISION";
+    case DXGI_ERROR_ALREADY_EXISTS:           return "DXGI_ERROR_ALREADY_EXISTS";
+
+        // D3D11 常见错误
+    case D3D11_ERROR_FILE_NOT_FOUND:          return "D3D11_ERROR_FILE_NOT_FOUND";
+    case D3D11_ERROR_TOO_MANY_UNIQUE_STATE_OBJECTS: return "D3D11_ERROR_TOO_MANY_UNIQUE_STATE_OBJECTS";
+    case D3D11_ERROR_TOO_MANY_UNIQUE_VIEW_OBJECTS:  return "D3D11_ERROR_TOO_MANY_UNIQUE_VIEW_OBJECTS";
+    case D3D11_ERROR_DEFERRED_CONTEXT_MAP_WITHOUT_INITIAL_DISCARD: return "D3D11_ERROR_DEFERRED_CONTEXT_MAP_WITHOUT_INITIAL_DISCARD";
+
+    default:
+        return TranslateSystem(hr);
+    }
+}
+
+std::string HRESULTTranslator::TranslateSystem(HRESULT hr) noexcept
+{
+    char* pMsgBuf = nullptr;
+    DWORD nMsgLen = FormatMessageA(
+        FORMAT_MESSAGE_ALLOCATE_BUFFER |
+        FORMAT_MESSAGE_FROM_SYSTEM |
+        FORMAT_MESSAGE_IGNORE_INSERTS,
+        nullptr,
+        hr,
+        MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT),
+        reinterpret_cast<LPSTR>(&pMsgBuf),
+        0,
+        nullptr
+    );
+
+    if (nMsgLen == 0)
+    {
+        return "Unidentified error code";
+    }
+
+    std::string errorString = pMsgBuf;
+    LocalFree(pMsgBuf);
+    return errorString;
+}
