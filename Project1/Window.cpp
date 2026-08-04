@@ -1,3 +1,4 @@
+//包括创建窗口句柄，异常处理，窗口功能等
 #include "Window.h"
 #include <sstream>
 #include"resource.h"

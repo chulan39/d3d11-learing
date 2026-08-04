@@ -1,3 +1,4 @@
+//窗口实际运行
 #include "App.h"
 
 App::App()

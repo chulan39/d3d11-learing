@@ -1,3 +1,4 @@
+//异常处理返回错误类型
 #include "HRESULTTranslator.h"
 
 std::string HRESULTTranslator::Translate(HRESULT hr) noexcept

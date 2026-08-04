@@ -1,3 +1,4 @@
+//键盘信息处理
 #include "Keyboard.h"
 
 bool Keyboard::KeyIsPressed(unsigned char keycode) const noexcept
