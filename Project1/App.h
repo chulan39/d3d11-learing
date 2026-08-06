@@ -7,9 +7,11 @@ class App
 public:
 	App();
 	int Go();//初始化逻辑
+	~App();
 private:
 	void DoFrame();
 private:
 	Window wnd;
 	ChiliTimer timer;
+	std::vector<std::unique_ptr<class Box>> boxes;
 };

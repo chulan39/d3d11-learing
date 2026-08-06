@@ -1,13 +1,9 @@
-struct VSout
+cbuffer CBuf
 {
-    float4 color : Color;
-    float4 pos : SV_POSITION;
+    matrix transform;
 };
 
-VSout main( float2 pos : POSITION,float4 color:Color )
+float4 main(float3 pos : POSITION) : SV_POSITION
 {
-    VSout vso;
-    vso.pos = float4(pos.x, pos.y, 0.0f, 1.0f);
-    vso.color = color;
-    return vso;
+    return mul(float4(pos, 1.0f),transform);
 }
