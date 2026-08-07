@@ -31,7 +31,7 @@ Graphics::Graphics(HWND hWnd)
 	//多重采样（MSAA）（暂时不启用）
 	sd.SampleDesc.Count = 1;
 	sd.SampleDesc.Quality = 0;
-	//缓冲区，用于渲染输出(已更换新版本缓冲)
+	//缓冲区，用于渲染输出
 	sd.BufferUsage = DXGI_USAGE_RENDER_TARGET_OUTPUT;
 	//缓冲区数量（1表示双缓冲）
 	sd.BufferCount = 1;
@@ -72,9 +72,9 @@ Graphics::Graphics(HWND hWnd)
 
 	// create depth stensil state
 	D3D11_DEPTH_STENCIL_DESC dsDesc = {};
-	dsDesc.DepthEnable = TRUE;
-	dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;
-	dsDesc.DepthFunc = D3D11_COMPARISON_LESS;
+	dsDesc.DepthEnable = TRUE; // 开启深度测试
+	dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;// 允许写入深度缓冲
+	dsDesc.DepthFunc = D3D11_COMPARISON_LESS; // 深度比较函数：新像素深度 < 已有深度才通过
 	wrl::ComPtr<ID3D11DepthStencilState> pDSState;
 	GFX_THROW_INFO(pDevice->CreateDepthStencilState(&dsDesc, &pDSState));
 
@@ -86,10 +86,10 @@ Graphics::Graphics(HWND hWnd)
 	D3D11_TEXTURE2D_DESC descDepth = {};
 	descDepth.Width = 800u;
 	descDepth.Height = 600u;
-	descDepth.MipLevels = 1u;
+	descDepth.MipLevels = 1u;//mipmap层数
 	descDepth.ArraySize = 1u;
 	descDepth.Format = DXGI_FORMAT_D32_FLOAT;
-	descDepth.SampleDesc.Count = 1u;
+	descDepth.SampleDesc.Count = 1u;//不启用MSAA
 	descDepth.SampleDesc.Quality = 0u;
 	descDepth.Usage = D3D11_USAGE_DEFAULT;
 	descDepth.BindFlags = D3D11_BIND_DEPTH_STENCIL;
