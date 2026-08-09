@@ -71,5 +71,4 @@ public:
 	{
 		return MakeTesselated<V>(1, 1);
 	}
-	}
 };

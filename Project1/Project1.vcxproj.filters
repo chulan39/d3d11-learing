@@ -37,6 +37,12 @@
     <Filter Include="源文件\Graphics">
       <UniqueIdentifier>{8d3fa4a1-3b39-4774-837f-93c0ae60ccfc}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\Images">
+      <UniqueIdentifier>{84b2d5a9-210a-4afc-894f-13c0536dc687}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Images">
+      <UniqueIdentifier>{699719b8-8ca2-40a1-b141-4118f8d4b212}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="WinMain.cpp">
@@ -106,6 +112,24 @@
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
     <ClCompile Include="Melon.cpp">
+      <Filter>源文件\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="Surface.cpp">
+      <Filter>源文件\Images</Filter>
+    </ClCompile>
+    <ClCompile Include="GDIPlusManager.cpp">
+      <Filter>源文件\Images</Filter>
+    </ClCompile>
+    <ClCompile Include="Texture.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="Sampler.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="Sheet.cpp">
+      <Filter>源文件\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="SkinnedBox.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
   </ItemGroup>
@@ -218,6 +242,24 @@
     <ClInclude Include="Melon.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
+    <ClInclude Include="Surface.h">
+      <Filter>头文件\Images</Filter>
+    </ClInclude>
+    <ClInclude Include="GDIPlusManager.h">
+      <Filter>头文件\Images</Filter>
+    </ClInclude>
+    <ClInclude Include="Texture.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="Sampler.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="Sheet.h">
+      <Filter>头文件\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="SkinnedBox.h">
+      <Filter>头文件\Drawable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -226,6 +268,15 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="icon1.ico">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="myImage.png">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="kappa50.png">
+      <Filter>资源文件</Filter>
+    </Image>
+    <Image Include="Images\cube.png">
       <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>
@@ -240,6 +291,12 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="ColorBlendPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="TextureVS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="TexturePS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
