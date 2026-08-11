@@ -146,6 +146,9 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 		return true;
 	}
 
+	//获取imgui串口信息
+	const auto imio = ImGui::GetIO();
+
 	switch (msg)
 	{
 	case WM_CLOSE:
@@ -159,6 +162,12 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 	/*****************KEYBOARD MESSAGE*********************/
 	case WM_KEYDOWN:
 	case WM_SYSKEYDOWN:
+		//先检测imgui是否正在接受输入，如果是，程序不用反应
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
+
 		if (!(lParam & 0x40000000) || kbd.AutorepeatIsEnabled())//检测是否持续按住，取消重复输入
 		{
 			kbd.OnKeyPressed(static_cast<unsigned char>(wParam));
@@ -166,9 +175,17 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 		break;
 	case WM_KEYUP:
 	case WM_SYSKEYUP:
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		kbd.OnKeyReleased(static_cast<unsigned char>(wParam));
 		break;
 	case WM_CHAR:
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		kbd.OnChar(static_cast<unsigned char>(wParam));//字母输入如果持续按住可以重复输入
 		break;
 	/*****************END KEYBOARD MESSAGE*****************/
@@ -176,6 +193,10 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 	/********************MOUSE MESSAGE*********************/
 	case WM_MOUSEMOVE:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		//鼠标在窗口内
 		if (pt.x >= 0 && pt.x < width && pt.y >= 0 && pt.y < height)
@@ -204,42 +225,71 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 	}
 	case WM_LBUTTONDOWN:
 	{
+		SetForegroundWindow(hWnd);
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		mouse.OnLeftPressed(pt.x, pt.y);
 		break;
 	}
 	case WM_RBUTTONDOWN:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		mouse.OnRightPressed(pt.x, pt.y);
 		break;
 	}
 	case WM_MBUTTONDOWN:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		mouse.OnWheelPressed(pt.x, pt.y);
 		break;
 	}
 	case WM_LBUTTONUP:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		mouse.OnLeftReleased(pt.x, pt.y);
 		break;
 	}
 	case WM_RBUTTONUP:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		mouse.OnRightReleased(pt.x, pt.y);
 		break;
 	}
 	case WM_MBUTTONUP:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		mouse.OnWheelReleased(pt.x, pt.y);
 		break;
 	}
 	case WM_MOUSEWHEEL:
 	{
+		if (imio.WantCaptureKeyboard)
+		{
+			break;
+		}
 		const POINTS pt = MAKEPOINTS(lParam);
 		const int delta = GET_WHEEL_DELTA_WPARAM(wParam);
 		mouse.OnWheelDelta(pt.x, pt.y, delta);
