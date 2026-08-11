@@ -123,6 +123,11 @@ Graphics::Graphics(HWND hWnd)
 }
 
 
+Graphics::~Graphics()
+{
+	ImGui_ImplDX11_Shutdown();
+}
+
 void Graphics::EndFrame()
 {
 	//imgui frame end

@@ -147,7 +147,7 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 	}
 
 	//获取imgui串口信息
-	const auto imio = ImGui::GetIO();
+	const auto& imio = ImGui::GetIO();
 
 	switch (msg)
 	{

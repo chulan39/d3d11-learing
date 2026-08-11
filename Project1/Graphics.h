@@ -64,7 +64,7 @@ public:
 	Graphics(HWND hWnd);
 	Graphics(const Graphics&) = delete;//禁止拷贝构造
 	Graphics& operator=(const Graphics&) = delete;//禁止拷贝赋值
-	~Graphics()=default;
+	~Graphics();
 	void EndFrame();
 	void BeginFrame(float red, float green, float blue) noexcept;
 	void DrawIndexed(UINT count) noexcept(!IS_DEBUG);
