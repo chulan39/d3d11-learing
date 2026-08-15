@@ -45,7 +45,7 @@ SkinnedBox::SkinnedBox(Graphics& gfx,
 
 		AddStaticBind(std::make_unique<Texture>(gfx, Surface::FromFile("Images\\cube.png")));
 
-		AddStaticBind(std::make_unique<Sampler>(gfx));
+		AddStaticBind(std::make_unique<Sampler>(gfx));//因为这个出过问题
 
 		auto pvs = std::make_unique<VertexShader>(gfx, L"TextureVS.cso");
 		auto pvsbc = pvs->GetBytecode();

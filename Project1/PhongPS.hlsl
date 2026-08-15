@@ -4,12 +4,12 @@ cbuffer LightCBuf
 };
 
 static const float3 materialColor = { 0.7f, 0.7f, 0.9f }; //物体本身的颜色	决定反射光的基色
-static const float3 ambient = { 0.15f, 0.15f, 0.15f }; //环境光颜色	模拟全局光照的最低亮度
+static const float3 ambient = { 0.05f, 0.05f, 0.05f }; //环境光颜色	模拟全局光照的最低亮度
 static const float3 diffuseColor = { 1.0f, 1.0f, 1.0f }; //灯光颜色	灯光的颜色分量
 static const float diffuseIntensity = 1.0f; //灯光强度	控制灯光亮度
 static const float attConst = 1.0f; 
-static const float attLin = 1.0f;
-static const float attQuad = 1.0f; //衰减系数	控制光随距离衰减的速度
+static const float attLin = 0.045f;
+static const float attQuad = 0.0075f; //衰减系数	控制光随距离衰减的速度
 
 float4 main(float3 worldPos : Position, float3 n : Normal) : SV_Target
 {
@@ -18,7 +18,7 @@ float4 main(float3 worldPos : Position, float3 n : Normal) : SV_Target
     const float distToL = length(vToL); //光源距离
     const float3 dirToL = vToL / distToL; //单位化的光线方向（归一化向量）
 	// diffuse attenuation
-    const float att = attConst + attLin * distToL + attQuad * (distToL * distToL); //光照强度随距离衰减
+    const float att = 1.0f/(attConst + attLin * distToL + attQuad * (distToL * distToL)); //光照强度随距离衰减
 	// diffuse intensity
     const float3 diffuse = diffuseColor * diffuseIntensity * att * max(0.0f, dot(dirToL, n)); //计算漫反射分量
 	// final color

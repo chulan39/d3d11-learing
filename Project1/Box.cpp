@@ -51,13 +51,6 @@ Box::Box(Graphics& gfx,
 		//创建并绑定索引缓冲
 		AddStaticIndexBuffer(std::make_unique<IndexBuffer>(gfx, model.indices));
 
-		//颜色信息
-		struct PSLightConstants
-		{
-			dx::XMVECTOR pos;
-		};
-		AddStaticBind(std::make_unique<PixelConstantBuffer<PSLightConstants>>(gfx));
-
 		//让 GPU 正确读取顶点坐标并传递到顶点着色器
 		const std::vector<D3D11_INPUT_ELEMENT_DESC> ied =
 		{
