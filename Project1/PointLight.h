@@ -15,11 +15,16 @@ public:
 private:
 	struct PointLightCBuf
 	{
-		DirectX::XMFLOAT3 pos;
-		float padding;//填充数据
+		alignas(16) DirectX::XMFLOAT3 pos;//float3内存连续，但GPU端每个float占用字节比CPU端多16bit
+		alignas(16) DirectX::XMFLOAT3 ambient;
+		alignas(16) DirectX::XMFLOAT3 diffuseColor;
+		float diffuseIntensity;
+		float attConst;
+		float attLin;
+		float attQuad;//填充数据
 	};
 private:
-	DirectX::XMFLOAT3 pos = { 0.0f,0.0f,0.0f };;//光源位置
+	PointLightCBuf cbData;
 	mutable SolidSphere mesh;//球状网格（照射范围）
 	mutable PixelConstantBuffer<PointLightCBuf> cbuf;//更新缓存
 };
