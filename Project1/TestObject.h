@@ -1,0 +1,61 @@
+#pragma once
+#include "DrawableBase.h"
+
+template<class T>
+class TestObject :public DrawableBase<T>
+{
+public:
+	TestObject(Graphics& gfx,
+		std::mt19937& rng,
+		std::uniform_real_distribution<float>& adist,
+		std::uniform_real_distribution<float>& ddist,
+		std::uniform_real_distribution<float>& odist,
+		std::uniform_real_distribution<float>& rdist)
+		:
+		r(rdist(rng)),
+		droll(ddist(rng)),
+		dpitch(ddist(rng)),
+		dyaw(ddist(rng)),
+		dphi(odist(rng)),
+		dtheta(odist(rng)),
+		dchi(odist(rng)),
+		chi(adist(rng)),
+		theta(adist(rng)),
+		phi(adist(rng))
+	{}
+
+	void Update(float dt) noexcept
+	{
+		roll += droll * dt;
+		pitch += dpitch * dt;
+		yaw += dyaw * dt;
+		theta += dtheta * dt;
+		phi += dphi * dt;
+		chi += dchi * dt;
+	}
+
+	DirectX::XMMATRIX GetTransformXM() const noexcept
+	{
+		namespace dx = DirectX;
+		return DirectX::XMMatrixRotationRollPitchYaw(pitch, yaw, roll) *//自转
+			DirectX::XMMatrixTranslation(r, 0.0f, 0.0f) *
+			DirectX::XMMatrixRotationRollPitchYaw(theta, phi, chi);
+	}
+
+private:
+	// positional
+	float r;        // 半径（距离原点的距离）
+	float roll = 0.0f;   // 绕自身 Z 轴旋转角度
+	float pitch = 0.0f;  // 绕自身 X 轴旋转角度
+	float yaw = 0.0f;    // 绕自身 Y 轴旋转角度
+	float theta;    // 球坐标角度（绕 Y 轴）
+	float phi;      // 球坐标角度（绕 Z 轴）
+	float chi;      // 球坐标角度（绕 X 轴）
+	// speed (delta/s)
+	float droll;
+	float dpitch;
+	float dyaw;//box的角速度
+	float dtheta;
+	float dphi;
+	float dchi;//世界角速度
+};

@@ -57,7 +57,7 @@ void App::DoFrame()
 	wnd.Gfx().BeginFrame(0.07f, 0.0f, 0.12f);//背景色
 	wnd.Gfx().SetCamera(cam.GetMatrix());//获取相机矩阵
 	//绑定灯光
-	light.Bind(wnd.Gfx());
+	light.Bind(wnd.Gfx(), cam.GetMatrix());
 
 	for (auto& d : drawables)
 	{

@@ -13,12 +13,12 @@ TransformCbuf::TransformCbuf(Graphics& gfx, const Drawable& parent, UINT slot)
 void TransformCbuf::Bind(Graphics& gfx) noexcept
 {
 	//DirectX HLSL 默认矩阵是按列存储，而 C++ 里是按行存储，所以要转置。
-	const auto model = parent.GetTransformXM();
+	const auto modelView = parent.GetTransformXM() * gfx.GetCamera();
 	const Transforms tf =
 	{
-		DirectX::XMMatrixTranspose(model),
+		DirectX::XMMatrixTranspose(modelView),
 		DirectX::XMMatrixTranspose(
-			model * gfx.GetCamera() * gfx.GetProjection()
+			modelView * gfx.GetProjection()
 		)
 	};
 	pVcbuf->Update(gfx, tf);

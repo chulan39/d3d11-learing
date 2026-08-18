@@ -12,6 +12,8 @@ cbuffer LightCBuf
 cbuffer ObjectCBuf
 {
     float3 materialColor; //物体本身的颜色	决定反射光的基色
+    float specularIntensity;//高光密度
+    float specularPower;//高光功率
 };
 
 float4 main(float3 worldPos : Position, float3 n : Normal) : SV_Target
@@ -24,6 +26,11 @@ float4 main(float3 worldPos : Position, float3 n : Normal) : SV_Target
     const float att = 1.0f/(attConst + attLin * distToL + attQuad * (distToL * distToL)); //光照强度随距离衰减
 	// diffuse intensity
     const float3 diffuse = diffuseColor * diffuseIntensity * att * max(0.0f, dot(dirToL, n)); //计算漫反射分量
+    //reflected light vector
+    const float3 w = n * dot(vToL, n);
+    const float3 r = w * 2.0f - vToL;
+    //calculate specular intensity based on angle between viewing vector
+    const float3 specular = att*(diffuseColor * diffuseIntensity) * specularIntensity * pow(max(0.0f, dot(normalize(-r), normalize(worldPos))), specularPower);
 	// final color
-    return float4(saturate(diffuse + ambient)*materialColor, 1.0f); //输出漫反射 + 环境光
+    return float4(saturate((diffuse + ambient + specular) * materialColor), 1.0f); //输出漫反射 + 环境光
 }

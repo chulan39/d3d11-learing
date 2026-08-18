@@ -123,9 +123,6 @@
     <ClCompile Include="Sampler.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
-    <ClCompile Include="Sheet.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
     <ClCompile Include="SkinnedBox.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
@@ -278,9 +275,6 @@
     <ClInclude Include="Sampler.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
-    <ClInclude Include="Sheet.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="SkinnedBox.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
@@ -318,6 +312,9 @@
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
     <ClInclude Include="SolidSphere.h">
+      <Filter>头文件\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="TestObject.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
   </ItemGroup>
