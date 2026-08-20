@@ -377,5 +377,11 @@
     <FxCompile Include="BlendedPhongPS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="TexturedPhongVS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="TexturedPhongPS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
