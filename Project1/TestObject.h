@@ -1,5 +1,6 @@
 #pragma once
 #include "DrawableBase.h"
+#include "ChiliMath.h"
 
 template<class T>
 class TestObject :public DrawableBase<T>
@@ -26,12 +27,12 @@ public:
 
 	void Update(float dt) noexcept
 	{
-		roll += droll * dt;
-		pitch += dpitch * dt;
-		yaw += dyaw * dt;
-		theta += dtheta * dt;
-		phi += dphi * dt;
-		chi += dchi * dt;
+		roll = wrap_angle( roll + droll * dt );
+		pitch = wrap_angle( pitch + dpitch * dt );
+		yaw = wrap_angle( yaw + dyaw * dt );
+		theta = wrap_angle( theta + dtheta * dt );
+		phi = wrap_angle( phi + dphi * dt );
+		chi = wrap_angle( chi + dchi * dt );
 	}
 
 	DirectX::XMMATRIX GetTransformXM() const noexcept
@@ -42,7 +43,7 @@ public:
 			DirectX::XMMatrixRotationRollPitchYaw(theta, phi, chi);
 	}
 
-private:
+protected:
 	// positional
 	float r;        // 半径（距离原点的距离）
 	float roll = 0.0f;   // 绕自身 Z 轴旋转角度
