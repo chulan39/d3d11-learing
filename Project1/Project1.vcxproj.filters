@@ -159,6 +159,9 @@
     <ClCompile Include="Cylinder.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
+    <ClCompile Include="AssTest.cpp">
+      <Filter>源文件\Drawable</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -323,6 +326,9 @@
     <ClInclude Include="Cylinder.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
+    <ClInclude Include="AssTest.h">
+      <Filter>头文件\Drawable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -331,15 +337,6 @@
   </ItemGroup>
   <ItemGroup>
     <Image Include="icon1.ico">
-      <Filter>资源文件</Filter>
-    </Image>
-    <Image Include="myImage.png">
-      <Filter>资源文件</Filter>
-    </Image>
-    <Image Include="kappa50.png">
-      <Filter>资源文件</Filter>
-    </Image>
-    <Image Include="Images\cube.png">
       <Filter>资源文件</Filter>
     </Image>
   </ItemGroup>
