@@ -12,13 +12,6 @@
 #include <memory>
 #include <random>
 
-#ifdef _DEBUG
-#define IS_DEBUG 1
-#else
-#define IS_DEBUG 0
-#endif
-
-
 class Graphics
 {
 	friend class Bindable;
