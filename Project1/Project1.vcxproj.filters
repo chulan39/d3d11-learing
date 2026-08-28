@@ -105,12 +105,6 @@
     <ClCompile Include="Drawable.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
-    <ClCompile Include="Box.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
-    <ClCompile Include="Pyramid.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
     <ClCompile Include="Surface.cpp">
       <Filter>源文件\Images</Filter>
     </ClCompile>
@@ -122,9 +116,6 @@
     </ClCompile>
     <ClCompile Include="Sampler.cpp">
       <Filter>源文件\Bindable</Filter>
-    </ClCompile>
-    <ClCompile Include="SkinnedBox.cpp">
-      <Filter>源文件\Drawable</Filter>
     </ClCompile>
     <ClCompile Include="imgui\imgui.cpp">
       <Filter>imgui</Filter>
@@ -155,9 +146,6 @@
     </ClCompile>
     <ClCompile Include="PointLight.cpp">
       <Filter>源文件\Bindable</Filter>
-    </ClCompile>
-    <ClCompile Include="Cylinder.cpp">
-      <Filter>源文件\Drawable</Filter>
     </ClCompile>
     <ClCompile Include="AssTest.cpp">
       <Filter>源文件\Drawable</Filter>
@@ -236,9 +224,6 @@
     <ClInclude Include="VertexShader.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
-    <ClInclude Include="Box.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="Drawable.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
@@ -266,9 +251,6 @@
     <ClInclude Include="Prism.h">
       <Filter>头文件\Graphics</Filter>
     </ClInclude>
-    <ClInclude Include="Pyramid.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="Surface.h">
       <Filter>头文件\Images</Filter>
     </ClInclude>
@@ -280,9 +262,6 @@
     </ClInclude>
     <ClInclude Include="Sampler.h">
       <Filter>头文件\Bindable</Filter>
-    </ClInclude>
-    <ClInclude Include="SkinnedBox.h">
-      <Filter>头文件\Drawable</Filter>
     </ClInclude>
     <ClInclude Include="imgui\imconfig.h">
       <Filter>imgui</Filter>
@@ -323,14 +302,14 @@
     <ClInclude Include="TestObject.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
-    <ClInclude Include="Cylinder.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="AssTest.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
     <ClInclude Include="Vertex.h">
       <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>头文件\Drawable</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -344,18 +323,6 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="ColorBlendVS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="ColorBlendPS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="TextureVS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="TexturePS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
     <FxCompile Include="PhongPS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
@@ -366,21 +333,6 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="SolidVS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="IndexedPhongPS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="BlendedPhongVS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="BlendedPhongPS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="TexturedPhongVS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="TexturedPhongPS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
