@@ -169,7 +169,7 @@ void Graphics::BeginFrame(float red, float green, float blue) noexcept
 }
 
 // 使用索引缓冲区绘制图元//
-void Graphics::DrawIndexed(UINT count) noexcept(!IS_DEBUG)
+void Graphics::DrawIndexed(UINT count) noxnd
 {
 	GFX_THROW_INFO_ONLY(pContext->DrawIndexed(count, 0u, 0u));
 }
