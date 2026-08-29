@@ -1,6 +1,5 @@
 //窗口实际运行
 #include "App.h"
-#include "AssTest.h"
 #include <memory>
 #include <algorithm>
 #include "ChiliMath.h"
@@ -15,10 +14,10 @@ GDIPlusManager gdipm;
 
 App::App()
 	:
-	wnd(800, 600, L"The Donkey Fart Box"),
+	wnd(1280, 720, L"The Donkey Fart Box"),
 	light(wnd.Gfx())
 {
-	wnd.Gfx().SetProjection(dx::XMMatrixPerspectiveLH(1.0f, 3.0f / 4.0f, 0.5f, 40.0f));
+	wnd.Gfx().SetProjection(dx::XMMatrixPerspectiveLH(1.0f, 9.0f / 16.0f, 0.5f, 40.0f));
 }
 
 void App::DoFrame()
@@ -31,51 +30,26 @@ void App::DoFrame()
 	//绑定灯光
 	light.Bind(wnd.Gfx(), cam.GetMatrix());
 
-	const auto transform = dx::XMMatrixRotationRollPitchYaw(pos.roll, pos.pitch, pos.yaw) *
-		dx::XMMatrixTranslation(pos.x, pos.y, pos.z);
-	nano.Draw(wnd.Gfx(), transform);
+	nano.Draw(wnd.Gfx());
 
 	light.Draw(wnd.Gfx());
 
 	cam.SpawnControlWindow();
 	light.SpawnControlWindow();
-	ShowModelWindow();
+	ShowImguiDemoWindow();
+	nano.ShowWindow();
 
 	//present
 	wnd.Gfx().EndFrame();
 }
 
-void App::ShowModelWindow()//模型控制
+void App::ShowImguiDemoWindow()//模型控制
 {
-	if (ImGui::Begin("Model"))
+	static bool show_demo_window = true;
+	if (show_demo_window)
 	{
-		using namespace std::string_literals;
-
-		ImGui::Text("Orientation");
-		ImGui::SliderAngle("Roll", &pos.roll, -180.0f, 180.0f);
-		ImGui::SliderAngle("Pitch", &pos.pitch, -180.0f, 180.0f);
-		ImGui::SliderAngle("Yaw", &pos.yaw, -180.0f, 180.0f);
-
-		ImGui::Text("Position");
-		ImGui::SliderFloat("X", &pos.x, -20.0f, 20.0f);
-		ImGui::SliderFloat("Y", &pos.y, -20.0f, 20.0f);
-		ImGui::SliderFloat("Z", &pos.z, -20.0f, 20.0f);
-		if (ImGui::Button("Reset"))
-		{
-			Reset();
-		}
+		ImGui::ShowDemoWindow(&show_demo_window);
 	}
-	ImGui::End();
-}
-
-void App::Reset() noexcept
-{
-	pos.roll = 0.0f;
-	pos.pitch = 0.0f;
-	pos.yaw = 0.0f;
-	pos.x = 0.0f;
-	pos.y = 0.0f;
-	pos.z = 0.0f;
 }
 
 App::~App()

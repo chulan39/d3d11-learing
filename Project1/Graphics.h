@@ -60,7 +60,7 @@ public:
 		std::string reason;
 	};
 public:
-	Graphics(HWND hWnd);
+	Graphics(HWND hWnd, int width, int height);
 	Graphics(const Graphics&) = delete;//禁止拷贝构造
 	Graphics& operator=(const Graphics&) = delete;//禁止拷贝赋值
 	~Graphics();
