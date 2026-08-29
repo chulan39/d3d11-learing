@@ -176,9 +176,6 @@
     <ClInclude Include="Mouse.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="App.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="ChiliTimer.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -301,6 +298,9 @@
     </ClInclude>
     <ClInclude Include="Vertex.h">
       <Filter>头文件\Drawable</Filter>
+    </ClInclude>
+    <ClInclude Include="App.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

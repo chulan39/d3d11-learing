@@ -23,7 +23,6 @@ App::App()
 void App::DoFrame()
 {
 	const auto dt = timer.Mark()*speed_factor;
-	//空格切换是否启用imgui
 	
 	wnd.Gfx().BeginFrame(0.07f, 0.0f, 0.12f);//背景色
 	wnd.Gfx().SetCamera(cam.GetMatrix());//获取相机矩阵
@@ -34,10 +33,29 @@ void App::DoFrame()
 
 	light.Draw(wnd.Gfx());
 
+	while (const auto e = wnd.kbd.ReadKey())//按下insert按键切换光标显示
+	{
+		if (e->IsPress() && e->GetCode() == VK_MENU)
+		{
+			if (wnd.CursorEnabled())
+			{
+				wnd.DisableCursor();
+				wnd.mouse.EnableRaw();
+			}
+			else
+			{
+				wnd.EnableCursor();
+				wnd.mouse.DisableRaw();
+			}
+		}
+	}
+
 	cam.SpawnControlWindow();
 	light.SpawnControlWindow();
 	ShowImguiDemoWindow();
 	nano.ShowWindow();
+
+	ShowRawInputWindow();
 
 	//present
 	wnd.Gfx().EndFrame();
@@ -50,6 +68,21 @@ void App::ShowImguiDemoWindow()//模型控制
 	{
 		ImGui::ShowDemoWindow(&show_demo_window);
 	}
+}
+
+void App::ShowRawInputWindow()
+{
+	while (const auto d = wnd.mouse.ReadRawDelta())
+	{
+		x += d->x;
+		y += d->y;
+	}
+	if (ImGui::Begin("Raw Input"))
+	{
+		ImGui::Text("Tally: (%d,%d)", x, y);
+		ImGui::Text("Cursor: %s",wnd.CursorEnabled() ? "enabled" : "disabled");
+	}
+	ImGui::End();
 }
 
 App::~App()

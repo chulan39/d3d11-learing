@@ -56,9 +56,18 @@ public:
 	Window(const Window&) = delete;
 	Window& operator=(const Window&) = delete;
 	void SetTitle(const std::wstring& title);
+	void EnableCursor()noexcept;//启用鼠标
+	void DisableCursor()noexcept;//禁用鼠标
+	bool CursorEnabled() const noexcept;
 	static std::optional<int> ProcessMessage();//可以处理所有窗口信息，而非一个，同时又quit就退出，无quit就返回空
 	Graphics& Gfx();
 private:
+	void ConfineCursor() noexcept;//限制鼠标在屏幕中间
+	void FreeCursor() noexcept;
+	void HideCursor() noexcept;//隐藏鼠标
+	void ShowCursor()noexcept;//显示鼠标
+	void EnableImGuiMouse()noexcept;
+	void DisableImGuiMouse()noexcept;
 	static LRESULT CALLBACK HandleMsgSetup(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
 	static LRESULT CALLBACK HandleMsgThunk(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
 	LRESULT HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noexcept;
@@ -66,8 +75,10 @@ public:
 	Keyboard kbd;
 	Mouse mouse;
 private:
+	bool cursorEnabled = true;
 	int width;
 	int height;
 	HWND hWnd;
 	std::unique_ptr<Graphics> pGfx;
+	std::vector<BYTE> rawBuffer;
 };

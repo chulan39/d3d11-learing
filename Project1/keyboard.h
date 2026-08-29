@@ -1,6 +1,7 @@
 #pragma once
 #include <queue>
 #include <bitset>
+#include <optional>
 
 class Keyboard
 {
@@ -25,9 +26,9 @@ public:
 			type(Type::Invalid),
 			code(0u)
 		{}
-		Event(Type tupe,unsigned char code) noexcept
+		Event(Type type_, unsigned char code) noexcept
 			:
-			type(type),
+			type(type_),
 			code(code)
 		{}
 		bool IsPress() const noexcept
@@ -53,11 +54,11 @@ public:
 	Keyboard& operator=(const Keyboard&) = delete;
 	//key event stuff
 	bool KeyIsPressed(unsigned char keycode) const noexcept;//按下
-	Event ReadKey() noexcept;
+	std::optional<Event> ReadKey() noexcept;
 	bool KeyIsEmpty() const noexcept;//恢复
 	void FlushKey() noexcept;//清除队列
 	//char event stuff
-	char ReadChar() noexcept;//按下哪个字母
+	std::optional<char> ReadChar() noexcept;//按下哪个字母
 	bool CharIsEmpty() const noexcept;
 	void FlushChar() noexcept;
 	void Flush() noexcept;//同时刷新字符和键盘队列
