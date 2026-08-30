@@ -11,12 +11,16 @@ cbuffer LightCBuf
 
 cbuffer ObjectCBuf
 {
-    float3 materialColor; //物体本身的颜色	决定反射光的基色
     float specularIntensity;//高光密度
     float specularPower;//高光功率
+    float padding[2]; //物体本身的颜色	决定反射光的基色,目前由贴图决定
 };
 
-float4 main(float3 worldPos : Position, float3 n : Normal) : SV_Target
+Texture2D tex;
+
+SamplerState splr;
+
+float4 main(float3 worldPos : Position, float3 n : Normal, float2 tc : Texcoord) : SV_Target
 {
 	// fragment to light vector data
     const float3 vToL = lightPos - worldPos; //从片元到光源的向量
@@ -32,5 +36,5 @@ float4 main(float3 worldPos : Position, float3 n : Normal) : SV_Target
     //calculate specular intensity based on angle between viewing vector
     const float3 specular = att*(diffuseColor * diffuseIntensity) * specularIntensity * pow(max(0.0f, dot(normalize(-r), normalize(worldPos))), specularPower);
 	// final color
-    return float4(saturate((diffuse + ambient + specular) * materialColor), 1.0f); //输出漫反射 + 环境光
+    return float4(saturate((diffuse + ambient) * tex.Sample(splr, tc).rgb + specular), 1.0f); //输出漫反射 + 环境光
 }

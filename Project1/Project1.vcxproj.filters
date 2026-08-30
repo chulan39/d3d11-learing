@@ -326,5 +326,8 @@
     <FxCompile Include="SolidVS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="PhongPSSpecMap.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
