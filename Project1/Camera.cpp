@@ -1,29 +1,41 @@
 #include "Camera.h"
 #include "imgui/imgui.h"
+#include "ChiliMath.h"
 
 namespace dx = DirectX;
 
-DirectX::XMMATRIX Camera::GetMatrix() const noexcept
+Camera::Camera() noexcept
 {
-	const auto pos = dx::XMVector3Transform(
-		dx::XMVectorSet(0.0f, 0.0f, -r, 0.0f),
-		dx::XMMatrixRotationRollPitchYaw(phi, -theta, 0.0f)
-	);//平移，旋转
-	return dx::XMMatrixLookAtLH(pos, dx::XMVectorZero(),dx::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f)) * 
-		dx::XMMatrixRotationRollPitchYaw(pitch, -yaw, roll);
+	Reset();
 }
 
+DirectX::XMMATRIX Camera::GetMatrix() const noexcept
+{
+	//防止镜头不是面向模型时上下移动出现问题
+	using namespace dx;
+
+	const dx::XMVECTOR forwardBaseVector = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);//初始让摄像机面向+z方向
+	// apply the camera rotations to a base vector
+	const auto lookVector = XMVector3Transform(forwardBaseVector,
+		XMMatrixRotationRollPitchYaw(pitch, yaw, 0.0f)
+	);
+	// generate camera transform (applied to all objects to arrange them relative
+	// to camera position/orientation in world) from cam position and direction
+	// camera "top" always faces towards +Y (cannot do a barrel roll)
+	const auto camPosition = XMLoadFloat3(&pos);
+	const auto camTarget = camPosition + lookVector;
+	return XMMatrixLookAtLH(camPosition, camTarget, XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f));//指定了摄像机向上的方向
+}
 void Camera::SpawnControlWindow() noexcept
 {
 	if (ImGui::Begin("Camera"))
 	{
 		ImGui::Text("Position");
-		ImGui::SliderFloat("R", &r, 0.1f, 80.0f, "%.1f");//摄像机不可以位于原点DirectX 的 XMMatrixLookAtLH() 内部实现大致是：EyeDirection=Focus−EyePosition如果两者相等，EyeDirection = 0 → 无法归一化 → 断言失败。
-		ImGui::SliderAngle("Theta", &theta, -180.0f, 180.0f);
-		ImGui::SliderAngle("Phi", &phi, -89.0f, 89.0f);
+		ImGui::SliderFloat("X", &pos.x, -80.0f, 80.0f, "%.1f");
+		ImGui::SliderFloat("Y", &pos.y, -80.0f, 80.0f, "%.1f");
+		ImGui::SliderFloat("Z", &pos.z, -80.0f, 80.0f, "%.1f");
 		ImGui::Text("Orientation");
-		ImGui::SliderAngle("Roll", &roll, -180.0f, 180.0f);
-		ImGui::SliderAngle("Pitch", &pitch, -180.0f, 180.0f);
+		ImGui::SliderAngle("Pitch", &pitch, 0.995f* -90.0f,0.995f* 90.0f);//0.995防止因为旋转到90度后与约束向量方向一致导致失去约束摄像机乱转
 		ImGui::SliderAngle("Yaw", &yaw, -180.0f, 180.0f);
 		if (ImGui::Button("Reset"))
 		{
@@ -35,10 +47,28 @@ void Camera::SpawnControlWindow() noexcept
 
 void Camera::Reset() noexcept
 {
-	r = 20.0f;//离原点距离
-	theta = 0.0f;
-	phi = 0.0f;//绕原点旋转角度
+	pos = { 0.0f,7.5f,-18.0f };
 	pitch = 0.0f;
 	yaw = 0.0f;
-	roll = 0.0f;//摄像机旋转
+}
+
+
+void Camera::Rotate(float dx, float dy) noexcept
+{
+	yaw = wrap_angle(yaw + dx * rotationSpeed);
+	pitch = std::clamp(pitch + dy * rotationSpeed, 0.995f * -PI / 2.0f, 0.995f * PI / 2.0f);//限制上下旋转角度
+}
+
+void Camera::Translate(DirectX::XMFLOAT3 translation) noexcept
+{
+	dx::XMStoreFloat3(&translation, dx::XMVector3Transform(
+		dx::XMLoadFloat3(&translation),
+		dx::XMMatrixRotationRollPitchYaw(pitch, yaw, 0.0f) *
+		dx::XMMatrixScaling(travelSpeed, travelSpeed, travelSpeed)
+	));
+	pos = {
+		pos.x + translation.x,
+		pos.y + translation.y,
+		pos.z + translation.z
+	};
 }

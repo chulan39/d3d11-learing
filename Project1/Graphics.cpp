@@ -160,7 +160,7 @@ void Graphics::BeginFrame(float red, float green, float blue) noexcept
 	{
 		ImGui_ImplDX11_NewFrame();
 		ImGui_ImplWin32_NewFrame();
-		ImGui::NewFrame();//
+		ImGui::NewFrame();
 	}
 
 	const float color[] = { red,green,blue,1.0f };

@@ -35,8 +35,14 @@ void App::DoFrame()
 
 	while (const auto e = wnd.kbd.ReadKey())//按下insert按键切换光标显示
 	{
-		if (e->IsPress() && e->GetCode() == VK_MENU)
+		if (e->IsPress())
 		{
+			continue;
+		}
+
+		switch (e->GetCode())
+		{
+		case VK_MENU:
 			if (wnd.CursorEnabled())
 			{
 				wnd.DisableCursor();
@@ -47,6 +53,44 @@ void App::DoFrame()
 				wnd.EnableCursor();
 				wnd.mouse.DisableRaw();
 			}
+			break;
+		case VK_F1:
+			showDemoWindow = true;
+			break;
+		}
+	}
+	if (!wnd.CursorEnabled())//控制位置
+	{
+		if (wnd.kbd.KeyIsPressed('W'))
+		{
+			cam.Translate({ 0.0f,0.0f,dt });
+		}
+		if (wnd.kbd.KeyIsPressed('A'))
+		{
+			cam.Translate({ -dt,0.0f,0.0f });
+		}
+		if (wnd.kbd.KeyIsPressed('S'))
+		{
+			cam.Translate({ 0.0f,0.0f,-dt });
+		}
+		if (wnd.kbd.KeyIsPressed('D'))
+		{
+			cam.Translate({ dt,0.0f,0.0f });
+		}
+		if (wnd.kbd.KeyIsPressed(VK_SPACE))
+		{
+			cam.Translate({ 0.0f,dt,0.0f });
+		}
+		if (wnd.kbd.KeyIsPressed(VK_CONTROL))
+		{
+			cam.Translate({ 0.0f,-dt,0.0f });
+		}
+	}
+	while (const auto delta = wnd.mouse.ReadRawDelta())//控制视角方向
+	{
+		if (!wnd.CursorEnabled())
+		{
+			cam.Rotate((float)delta->x, (float)delta->y);
 		}
 	}
 
@@ -55,34 +99,16 @@ void App::DoFrame()
 	ShowImguiDemoWindow();
 	nano.ShowWindow();
 
-	ShowRawInputWindow();
-
 	//present
 	wnd.Gfx().EndFrame();
 }
 
 void App::ShowImguiDemoWindow()//模型控制
 {
-	static bool show_demo_window = true;
-	if (show_demo_window)
+	if (showDemoWindow)
 	{
-		ImGui::ShowDemoWindow(&show_demo_window);
+		ImGui::ShowDemoWindow(&showDemoWindow);
 	}
-}
-
-void App::ShowRawInputWindow()
-{
-	while (const auto d = wnd.mouse.ReadRawDelta())
-	{
-		x += d->x;
-		y += d->y;
-	}
-	if (ImGui::Begin("Raw Input"))
-	{
-		ImGui::Text("Tally: (%d,%d)", x, y);
-		ImGui::Text("Cursor: %s",wnd.CursorEnabled() ? "enabled" : "disabled");
-	}
-	ImGui::End();
 }
 
 App::~App()
