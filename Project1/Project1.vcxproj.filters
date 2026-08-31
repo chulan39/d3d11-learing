@@ -34,12 +34,6 @@
     <Filter Include="头文件\Graphics">
       <UniqueIdentifier>{9b2dc395-f477-45a2-b2be-79adb6f6b710}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\Images">
-      <UniqueIdentifier>{84b2d5a9-210a-4afc-894f-13c0536dc687}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="源文件\Images">
-      <UniqueIdentifier>{699719b8-8ca2-40a1-b141-4118f8d4b212}</UniqueIdentifier>
-    </Filter>
     <Filter Include="imgui">
       <UniqueIdentifier>{e40439ec-fb64-45a5-a1cb-de26adcd8040}</UniqueIdentifier>
     </Filter>
@@ -105,12 +99,6 @@
     <ClCompile Include="Drawable.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
-    <ClCompile Include="Surface.cpp">
-      <Filter>源文件\Images</Filter>
-    </ClCompile>
-    <ClCompile Include="GDIPlusManager.cpp">
-      <Filter>源文件\Images</Filter>
-    </ClCompile>
     <ClCompile Include="Texture.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
@@ -150,8 +138,17 @@
     <ClCompile Include="PointLight.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
+    <ClCompile Include="Surface.cpp">
+      <Filter>源文件\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="GDIPlusManager.cpp">
+      <Filter>源文件\Drawable</Filter>
+    </ClCompile>
     <ClCompile Include="Vertex.cpp">
-      <Filter>源文件</Filter>
+      <Filter>源文件\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="TestPlane.cpp">
+      <Filter>源文件\Drawable</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -227,9 +224,6 @@
     <ClInclude Include="Drawable.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
-    <ClInclude Include="DrawableBase.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="ChiliMath.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -238,12 +232,6 @@
     </ClInclude>
     <ClInclude Include="Sphere.h">
       <Filter>头文件\Graphics</Filter>
-    </ClInclude>
-    <ClInclude Include="Surface.h">
-      <Filter>头文件\Images</Filter>
-    </ClInclude>
-    <ClInclude Include="GDIPlusManager.h">
-      <Filter>头文件\Images</Filter>
     </ClInclude>
     <ClInclude Include="Texture.h">
       <Filter>头文件\Bindable</Filter>
@@ -302,6 +290,21 @@
     <ClInclude Include="App.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="GDIPlusManager.h">
+      <Filter>头文件\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="Surface.h">
+      <Filter>头文件\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="BindableCodex.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="Plane.h">
+      <Filter>头文件\Graphics</Filter>
+    </ClInclude>
+    <ClInclude Include="TestPlane.h">
+      <Filter>头文件\Drawable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -327,6 +330,9 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="PhongPSSpecMap.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="PhongPSNormalMap.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
