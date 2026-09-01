@@ -16,10 +16,10 @@ GDIPlusManager gdipm;
 App::App()
 	:
 	wnd(1280, 720, L"The Donkey Fart Box"),
-	light(wnd.Gfx()),
-	plane(wnd.Gfx(), 3.0f)
+	light(wnd.Gfx())
 {
-	plane.SetPos({ 1.0f,17.0f,-1.0f });
+	wall.SetRootTransform(dx::XMMatrixTranslation(-1.5f, 0.0f, 0.0f));
+	tp.SetPos({ 1.5f,0.0f,0.0f });
 	wnd.Gfx().SetProjection(dx::XMMatrixPerspectiveLH(1.0f, 9.0f / 16.0f, 0.5f, 40.0f));
 }
 
@@ -32,12 +32,11 @@ void App::DoFrame()
 	//绑定灯光
 	light.Bind(wnd.Gfx(), cam.GetMatrix());
 
-	nano.Draw(wnd.Gfx());
-	nano2.Draw(wnd.Gfx());
+	wall.Draw(wnd.Gfx());
+	tp.Draw(wnd.Gfx());
+	//nano.Draw( wnd.Gfx() );
 
 	light.Draw(wnd.Gfx());
-
-	plane.Draw(wnd.Gfx());
 
 	while (const auto e = wnd.kbd.ReadKey())//按下insert按键切换光标显示
 	{
@@ -103,9 +102,9 @@ void App::DoFrame()
 	cam.SpawnControlWindow();
 	light.SpawnControlWindow();
 	ShowImguiDemoWindow();
-	nano.ShowWindow("Model 1");
-	nano2.ShowWindow("Model 2");
-	plane.SpawnControlWindow(wnd.Gfx());
+	wall.ShowWindow("Wall");
+	tp.SpawnControlWindow(wnd.Gfx());
+	//nano.ShowWindow( "Model 1" );
 
 	//present
 	wnd.Gfx().EndFrame();
