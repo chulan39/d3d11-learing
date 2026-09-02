@@ -356,5 +356,11 @@
     <FxCompile Include="PhongPSNormalMapObject.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="PhongPSNotex.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="PhongVSNotex.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
