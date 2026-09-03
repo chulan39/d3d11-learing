@@ -18,7 +18,6 @@ public:
 	virtual DirectX::XMMATRIX GetTransformXM() const noexcept = 0;
 	void Draw(Graphics& gfx) const noxnd;
 	virtual ~Drawable() = default;
-protected:
 	//在 binds 容器里查找某个具体类型 T 的 Bindable 子类实例，并返回它
 	template<class T>
 	T* QueryBindable() noexcept
@@ -32,6 +31,7 @@ protected:
 		}
 		return nullptr;
 	}
+protected:
 	void AddBind(std::shared_ptr<Bind::Bindable> bind) noxnd;
 private:
 	const Bind::IndexBuffer* pIndexBuffer = nullptr;

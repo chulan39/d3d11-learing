@@ -36,6 +36,7 @@ void App::DoFrame()
 	//tp.Draw(wnd.Gfx());
 	//nano.Draw( wnd.Gfx() );
 	gobber.Draw(wnd.Gfx());
+	//stone.Draw(wnd.Gfx());
 
 	light.Draw(wnd.Gfx());
 
@@ -67,29 +68,59 @@ void App::DoFrame()
 	}
 	if (!wnd.CursorEnabled())//控制位置
 	{
-		if (wnd.kbd.KeyIsPressed('W'))
+		if (wnd.kbd.KeyIsPressed(VK_SHIFT))
 		{
-			cam.Translate({ 0.0f,0.0f,dt });
+			if (wnd.kbd.KeyIsPressed('W'))
+			{
+				cam.Translate({ 0.0f,0.0f,dt * cam.speedFactor });
+			}
+			if (wnd.kbd.KeyIsPressed('A'))
+			{
+				cam.Translate({ -dt * cam.speedFactor,0.0f,0.0f });
+			}
+			if (wnd.kbd.KeyIsPressed('S'))
+			{
+				cam.Translate({ 0.0f,0.0f,-dt * cam.speedFactor });
+			}
+			if (wnd.kbd.KeyIsPressed('D'))
+			{
+				cam.Translate({ dt * cam.speedFactor,0.0f,0.0f });
+			}
+			if (wnd.kbd.KeyIsPressed(VK_SPACE))
+			{
+				cam.Translate({ 0.0f,dt * cam.speedFactor,0.0f });
+			}
+			if (wnd.kbd.KeyIsPressed(VK_CONTROL))
+			{
+				cam.Translate({ 0.0f,-dt * cam.speedFactor,0.0f });
+			}
 		}
-		if (wnd.kbd.KeyIsPressed('A'))
+		else
 		{
-			cam.Translate({ -dt,0.0f,0.0f });
-		}
-		if (wnd.kbd.KeyIsPressed('S'))
-		{
-			cam.Translate({ 0.0f,0.0f,-dt });
-		}
-		if (wnd.kbd.KeyIsPressed('D'))
-		{
-			cam.Translate({ dt,0.0f,0.0f });
-		}
-		if (wnd.kbd.KeyIsPressed(VK_SPACE))
-		{
-			cam.Translate({ 0.0f,dt,0.0f });
-		}
-		if (wnd.kbd.KeyIsPressed(VK_CONTROL))
-		{
-			cam.Translate({ 0.0f,-dt,0.0f });
+			if (wnd.kbd.KeyIsPressed('W'))
+			{
+				cam.Translate({ 0.0f,0.0f,dt });
+			}
+			if (wnd.kbd.KeyIsPressed('A'))
+			{
+				cam.Translate({ -dt ,0.0f,0.0f });
+			}
+			if (wnd.kbd.KeyIsPressed('S'))
+			{
+				cam.Translate({ 0.0f,0.0f,-dt });
+			}
+			if (wnd.kbd.KeyIsPressed('D'))
+			{
+				cam.Translate({ dt,0.0f,0.0f });
+			}
+			if (wnd.kbd.KeyIsPressed(VK_SPACE))
+			{
+				cam.Translate({ 0.0f,dt,0.0f });
+			}
+			if (wnd.kbd.KeyIsPressed(VK_CONTROL))
+			{
+				cam.Translate({ 0.0f,-dt,0.0f });
+			}
 		}
 	}
 	while (const auto delta = wnd.mouse.ReadRawDelta())//控制视角方向
@@ -103,7 +134,8 @@ void App::DoFrame()
 	cam.SpawnControlWindow();
 	light.SpawnControlWindow();
 	ShowImguiDemoWindow();
-	gobber.ShowWindow("gobber");
+	//stone.ShowWindow(wnd.Gfx(), "stone");
+	gobber.ShowWindow(wnd.Gfx(), "gobber");
 	//wall.ShowWindow("Wall");
 	//tp.SpawnControlWindow(wnd.Gfx());
 	//nano.ShowWindow( "Model 1" );

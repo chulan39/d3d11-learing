@@ -37,6 +37,8 @@ void Camera::SpawnControlWindow() noexcept
 		ImGui::Text("Orientation");
 		ImGui::SliderAngle("Pitch", &pitch, 0.995f* -90.0f,0.995f* 90.0f);//0.995防止因为旋转到90度后与约束向量方向一致导致失去约束摄像机乱转
 		ImGui::SliderAngle("Yaw", &yaw, -180.0f, 180.0f);
+		ImGui::Text("Camera Speed");
+		ImGui::SliderFloat("Speed", &speedFactor, 1.0f, 5.0f, "%.1f");
 		if (ImGui::Button("Reset"))
 		{
 			Reset();
@@ -47,9 +49,9 @@ void Camera::SpawnControlWindow() noexcept
 
 void Camera::Reset() noexcept
 {
-	pos = { 0.0f,0.0f,-10.0f };
+	pos = { -10.0f,0.0f,-20.0f };
 	pitch = 0.0f;
-	yaw = 0.0f;
+	yaw = 0.45f;
 }
 
 

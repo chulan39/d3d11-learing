@@ -26,6 +26,7 @@ private:
 	float speed_factor = 1.0f;
 	Camera cam;
 	PointLight light;
+	//Model stone{ wnd.Gfx(),"Models\\stone\\stone.obj" };
 	Model gobber{ wnd.Gfx(),"Models\\gobber\\GoblinX.obj" };
 	//Model wall{ wnd.Gfx(),"Models\\brick_wall\\brick_wall.obj" };
 	//TestPlane tp{ wnd.Gfx(),1.0 };
