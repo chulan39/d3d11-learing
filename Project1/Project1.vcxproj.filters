@@ -362,5 +362,11 @@
     <FxCompile Include="PhongVSNotex.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="PointLight.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="ShaderOps.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
 </Project>
