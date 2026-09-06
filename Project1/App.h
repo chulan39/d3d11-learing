@@ -11,14 +11,14 @@
 class App
 {
 public:
-	App();
+	App(const std::wstring& commandLine =L"");
 	int Go();//初始化逻辑
 	~App();
 private:
 	void DoFrame();
 	void ShowImguiDemoWindow();
-	void ShowRawInputWindow();
 private:
+	std::wstring commandLine;
 	bool showDemoWindow = false;
 	ImguiManager imgui;
 	Window wnd;
@@ -26,7 +26,7 @@ private:
 	float speed_factor = 1.0f;
 	Camera cam;
 	PointLight light;
-	Model stone{ wnd.Gfx(),"Models\\stone\\stone.obj",6.0f };
+	Model stone{ wnd.Gfx(),"Models\\stone\\stone.obj",3.0f };
 	Model gobber{ wnd.Gfx(),"Models\\gobber\\GoblinX.obj",6.0f };
 	Model wall{ wnd.Gfx(),"Models\\brick_wall\\brick_wall.obj",6.0f };
 	TestPlane tp{ wnd.Gfx(),6.0 };

@@ -10,7 +10,7 @@ int CALLBACK wWinMain(
 {
 	try
 	{
-		return App{}.Go();
+		return App{ lpCmdLine }.Go();
 	}
 
 	catch (const ChiliException& e)

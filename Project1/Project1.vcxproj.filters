@@ -37,6 +37,9 @@
     <Filter Include="imgui">
       <UniqueIdentifier>{e40439ec-fb64-45a5-a1cb-de26adcd8040}</UniqueIdentifier>
     </Filter>
+    <Filter Include="shader\headfile">
+      <UniqueIdentifier>{879f3fe4-c867-457d-bc77-df97eb387509}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="WinMain.cpp">
@@ -155,6 +158,9 @@
     </ClCompile>
     <ClCompile Include="TestCube.cpp">
       <Filter>源文件\Drawable</Filter>
+    </ClCompile>
+    <ClCompile Include="ChiliXM.cpp">
+      <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -320,6 +326,12 @@
     <ClInclude Include="TestCube.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
+    <ClInclude Include="NormalMapTwerker.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ChiliXM.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -362,11 +374,22 @@
     <FxCompile Include="PhongVSNotex.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PointLight.hlsl">
+    <FxCompile Include="PhongPSSpec.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="ShaderOps.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="LightVectorData.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
+    <None Include="PointLight.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
+    <None Include="ShaderOps.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
+    <None Include="Transform.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
   </ItemGroup>
 </Project>
