@@ -162,6 +162,9 @@
     <ClCompile Include="ChiliXM.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="TexturePreprocessor.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -326,7 +329,7 @@
     <ClInclude Include="TestCube.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
-    <ClInclude Include="NormalMapTwerker.h">
+    <ClInclude Include="TexturePreprocessor.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="ChiliXM.h">
