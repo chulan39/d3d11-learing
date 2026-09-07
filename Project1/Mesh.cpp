@@ -597,8 +597,9 @@ std::unique_ptr<Mesh> Model::ParseMesh(Graphics& gfx, const aiMesh& mesh, const 
 		throw std::runtime_error("terrible combination of textures in material smh");
 	}
 
-	// all materials need a blending mode
-	bindablePtrs.push_back(Blender::Resolve(gfx, hasAlphaDiffuse));
+	// anything with alpha diffuse is 2-sided IN SPONZA, need a better way
+	// of signalling 2-sidedness to be more general in the future
+	bindablePtrs.push_back(Rasterizer::Resolve(gfx, hasAlphaDiffuse));//如果存在alpha信息贴图，关闭背面剔除
 
 	return std::make_unique<Mesh>(gfx, std::move(bindablePtrs));
 }

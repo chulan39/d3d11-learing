@@ -168,6 +168,9 @@
     <ClCompile Include="Blender.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
+    <ClCompile Include="Rasterizer.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -339,6 +342,9 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Blender.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="Rasterizer.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
   </ItemGroup>
