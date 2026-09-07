@@ -165,6 +165,9 @@
     <ClCompile Include="TexturePreprocessor.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="Blender.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -334,6 +337,9 @@
     </ClInclude>
     <ClInclude Include="ChiliXM.h">
       <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Blender.h">
+      <Filter>头文件\Bindable</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
