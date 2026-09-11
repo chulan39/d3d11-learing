@@ -1,16 +1,18 @@
 #include "App.h"
 #include <sstream>
+#include "ChiliUtil.h"
 
 //windows GUI³ÌÐòÈë¿Ú
 int CALLBACK wWinMain(
 	HINSTANCE hInstance,
 	HINSTANCE hPrevInstance,
-	PWSTR     lpCmdLine,
+	LPWSTR     lpCmdLine,
 	int		  nCmdShow)
 {
 	try
 	{
-		return App{ lpCmdLine }.Go();
+		std::string cmd = ToNarrow(lpCmdLine ? lpCmdLine : L"");
+		return App{ cmd }.Go();
 	}
 
 	catch (const ChiliException& e)

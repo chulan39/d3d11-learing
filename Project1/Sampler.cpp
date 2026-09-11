@@ -8,15 +8,11 @@ namespace Bind
 	{
 		INFOMAN(gfx);
 
-		D3D11_SAMPLER_DESC samplerDesc = {};
+		D3D11_SAMPLER_DESC samplerDesc = CD3D11_SAMPLER_DESC{ CD3D11_DEFAULT{} };//简便写法，构造好了默认参数
 		samplerDesc.Filter = D3D11_FILTER_ANISOTROPIC;//各向异性过滤
 		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;//设置纹理坐标超出范围时的处理方式为 Wrap（平铺），即重复纹理
 		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
-		samplerDesc.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
 		samplerDesc.MaxAnisotropy = D3D11_REQ_MAXANISOTROPY;//最大各向异性等级，通常是 16
-		samplerDesc.MipLODBias = 0.0f;//Mipmap 的 LOD 偏移量。0 表示不偏移，保持默认层级选择
-		samplerDesc.MinLOD = 0.0f;
-		samplerDesc.MaxLOD = D3D11_FLOAT32_MAX;
 
 		GFX_THROW_INFO(GetDevice(gfx)->CreateSamplerState(&samplerDesc, &pSampler));//控制可使用的 Mipmap 层级范围。这里允许从最小层级到最大层级
 	}

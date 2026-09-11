@@ -11,6 +11,7 @@ public:
 	void Rotate(float dx, float dy) noexcept;
 	void Translate(DirectX::XMFLOAT3 translation) noexcept;
 	float speedFactor = 1.0f;
+	DirectX::XMFLOAT3 GetPos() const noexcept;
 private:
 	DirectX::XMFLOAT3 pos;
 	float pitch;

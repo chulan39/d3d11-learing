@@ -4,53 +4,27 @@
 #include <algorithm>
 #include "ChiliMath.h"
 #include "Surface.h"
-#include "GDIPlusManager.h"
 #include "imgui/imgui.h"
 #include "VertexBuffer.h"
-#include "TexturePreprocessor.h"
-#include <shellapi.h>
+#include "ChiliUtil.h"
 
 
 namespace dx = DirectX;
 
-GDIPlusManager gdipm;
-
-App::App(const std::wstring& commandLine)
+App::App(const std::string& commandLine)
 	:
 	commandLine(commandLine),
 	wnd(1280, 720, L"The Donkey Fart Box"),
+	scriptCommander(TokenizeQuoted(commandLine)),
 	light(wnd.Gfx())
 {
-	// makeshift cli for doing some preprocessing bullshit (so many hacks here)
-	if (this->commandLine != L"")
-	{
-		int nArgs;
-		const auto pLineW = GetCommandLineW();
-		const auto pArgs = CommandLineToArgvW(pLineW, &nArgs);
-		if (nArgs >= 3 && std::wstring(pArgs[1]) == L"--twerk-objnorm")
-		{
-			const std::wstring pathInWide = pArgs[2];
-			TexturePreprocessor::FlipYAllNormalMapsInObj(
-				std::string(pathInWide.begin(), pathInWide.end())
-			);
-			throw std::runtime_error("Normal maps all processed successfully. Just kidding about that whole runtime error thing.");
-		}
-		else if (nArgs >= 3 && std::wstring(pArgs[1]) == L"--twerk-flipy")
-		{
-			const std::wstring pathInWide = pArgs[2];
-			const std::wstring pathOutWide = pArgs[3];
-			TexturePreprocessor::FlipYNormalMap(
-				std::string(pathInWide.begin(), pathInWide.end()),
-				std::string(pathOutWide.begin(), pathOutWide.end())
-			);
-			throw std::runtime_error("Normal map processed successfully. Just kidding about that whole runtime error thing.");
-		}
-	}
 	//wall.SetRootTransform(dx::XMMatrixTranslation(-12.0f, 0.0f, 0.0f));
 	//tp.SetPos({ 12.0f,0.0f,0.0f });
 	//gobber.SetRootTransform(dx::XMMatrixTranslation(0.0f, 0.0f, -4.0f));
 	//nano.SetRootTransform(dx::XMMatrixTranslation(0.0f, -7.0f, 6.0f));
 	//stone.SetRootTransform(dx::XMMatrixTranslation(0.0f, -14.0f, 0.0f));
+	bluePlane.SetPos(cam.GetPos());
+	redPlane.SetPos(cam.GetPos());
 
 	wnd.Gfx().SetProjection(dx::XMMatrixPerspectiveLH(1.0f, 9.0f / 16.0f, 0.5f, 400.0f));
 }
@@ -72,6 +46,8 @@ void App::DoFrame()
 	sponza.Draw(wnd.Gfx());
 
 	light.Draw(wnd.Gfx());
+	bluePlane.Draw(wnd.Gfx());
+	redPlane.Draw(wnd.Gfx());
 
 	while (const auto e = wnd.kbd.ReadKey())//按下insert按键切换光标显示
 	{
@@ -174,6 +150,8 @@ void App::DoFrame()
 	//tp.SpawnControlWindow(wnd.Gfx());
 	//nano.ShowWindow(wnd.Gfx(), "Nano");
 	sponza.ShowWindow(wnd.Gfx(), "Sponza");
+	bluePlane.SpawnControlWindow(wnd.Gfx(), "Blue Plane");
+	redPlane.SpawnControlWindow(wnd.Gfx(), "Red Plane");
 
 	//present
 	wnd.Gfx().EndFrame();

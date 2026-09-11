@@ -25,7 +25,6 @@
 #define NOCTLMGR
 #define NODRAMTEXT
 #define NOKERNEL
-#define NONLS
 #define NOMEMMGR
 #define NOMETAFILE
 #define NOOPENFILE

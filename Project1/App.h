@@ -7,21 +7,23 @@
 #include "TestPlane.h"
 #include "Mesh.h"
 #include <set>
+#include "ScriptCommander.h"
 
 class App
 {
 public:
-	App(const std::wstring& commandLine =L"");
+	App(const std::string& commandLine ="");
 	int Go();//初始化逻辑
 	~App();
 private:
 	void DoFrame();
 	void ShowImguiDemoWindow();
 private:
-	std::wstring commandLine;
+	std::string commandLine;
 	bool showDemoWindow = false;
 	ImguiManager imgui;
 	Window wnd;
+	ScriptCommander scriptCommander;
 	ChiliTimer timer;
 	float speed_factor = 1.0f;
 	Camera cam;
@@ -32,4 +34,6 @@ private:
 	//TestPlane tp{ wnd.Gfx(),6.0 };
 	//Model nano{ wnd.Gfx(),"Models\\nano_textured\\nanosuit.obj",2.0f };
 	Model sponza{ wnd.Gfx(),"Models\\sponza\\sponza.obj",1.0f / 20.0f };
+	TestPlane bluePlane{ wnd.Gfx(),6.0f,{ 0.3f,0.3f,1.0f,0.0f } };
+	TestPlane redPlane{ wnd.Gfx(),6.0f,{ 1.0f,0.3f,0.3f,0.0f } };
 };

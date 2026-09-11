@@ -144,9 +144,6 @@
     <ClCompile Include="Surface.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
-    <ClCompile Include="GDIPlusManager.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
     <ClCompile Include="Vertex.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
@@ -170,6 +167,12 @@
     </ClCompile>
     <ClCompile Include="Rasterizer.cpp">
       <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="ChiliUtil.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ScriptCommander.cpp">
+      <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -311,9 +314,6 @@
     <ClInclude Include="App.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="GDIPlusManager.h">
-      <Filter>头文件\Graphics</Filter>
-    </ClInclude>
     <ClInclude Include="Surface.h">
       <Filter>头文件\Graphics</Filter>
     </ClInclude>
@@ -346,6 +346,12 @@
     </ClInclude>
     <ClInclude Include="Rasterizer.h">
       <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="ChiliUtil.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ScriptCommander.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -392,6 +398,9 @@
     <FxCompile Include="PhongPSSpec.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="PhongPSSpecNormMask.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="LightVectorData.hlsli">
@@ -406,5 +415,6 @@
     <None Include="Transform.hlsli">
       <Filter>shader\headfile</Filter>
     </None>
+    <None Include="process.json" />
   </ItemGroup>
 </Project>

@@ -22,6 +22,8 @@ float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float3 vi
 {
      // sample diffuse texture
     float4 dtex = tex.Sample(splr, tc);
+    
+    #ifdef MASK_BOI//如果有遮罩，则执行，否则跳过
     clip(dtex.a < 0.1f ? -1 : 1); //只有 Alpha ≥ 0.1 的像素才会被绘制，透明度太低的像素直接丢弃。
     
     // flip normal when backface
@@ -29,6 +31,7 @@ float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float3 vi
     {
         viewNormal = -viewNormal;
     }
+    #endif
     
     // normalize the mesh normal
     viewNormal = normalize(viewNormal);
