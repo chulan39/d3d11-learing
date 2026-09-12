@@ -72,17 +72,6 @@ Graphics::Graphics(HWND hWnd, int width, int height)
 	GFX_THROW_INFO( pSwap->GetBuffer(0, __uuidof(ID3D11Resource), &pBackBuffer));
 	GFX_THROW_INFO(pDevice->CreateRenderTargetView(pBackBuffer.Get(), nullptr, &pTarget));
 
-	//深度缓冲
-	D3D11_DEPTH_STENCIL_DESC dsDesc = {};
-	dsDesc.DepthEnable = TRUE; // 开启深度测试
-	dsDesc.DepthWriteMask = D3D11_DEPTH_WRITE_MASK_ALL;// 允许写入深度缓冲
-	dsDesc.DepthFunc = D3D11_COMPARISON_LESS; // 深度比较函数：新像素深度 < 已有深度才通过
-	wrl::ComPtr<ID3D11DepthStencilState> pDSState;
-	GFX_THROW_INFO(pDevice->CreateDepthStencilState(&dsDesc, &pDSState));
-
-	// bind depth state
-	pContext->OMSetDepthStencilState(pDSState.Get(), 1u);
-
 	// create depth stensil texture
 	wrl::ComPtr<ID3D11Texture2D> pDepthStencil;
 	D3D11_TEXTURE2D_DESC descDepth = {};
@@ -90,7 +79,7 @@ Graphics::Graphics(HWND hWnd, int width, int height)
 	descDepth.Height = height;
 	descDepth.MipLevels = 1u;//mipmap层数
 	descDepth.ArraySize = 1u;
-	descDepth.Format = DXGI_FORMAT_D32_FLOAT;
+	descDepth.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
 	descDepth.SampleDesc.Count = 1u;//不启用MSAA
 	descDepth.SampleDesc.Quality = 0u;
 	descDepth.Usage = D3D11_USAGE_DEFAULT;
@@ -99,7 +88,7 @@ Graphics::Graphics(HWND hWnd, int width, int height)
 
 	// create view of depth stensil texture
 	D3D11_DEPTH_STENCIL_VIEW_DESC descDSV = {};
-	descDSV.Format = DXGI_FORMAT_D32_FLOAT;
+	descDSV.Format = DXGI_FORMAT_D24_UNORM_S8_UINT;
 	descDSV.ViewDimension = D3D11_DSV_DIMENSION_TEXTURE2D;
 	descDSV.Texture2D.MipSlice = 0u;
 	GFX_THROW_INFO(pDevice->CreateDepthStencilView(
@@ -165,7 +154,7 @@ void Graphics::BeginFrame(float red, float green, float blue) noexcept
 
 	const float color[] = { red,green,blue,1.0f };
 	pContext->ClearRenderTargetView(pTarget.Get(), color);
-	pContext->ClearDepthStencilView(pDSV.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0u);
+	pContext->ClearDepthStencilView(pDSV.Get(), D3D11_CLEAR_DEPTH | D3D11_CLEAR_STENCIL, 1.0f, 0u);
 }
 
 // 使用索引缓冲区绘制图元//

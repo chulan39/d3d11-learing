@@ -374,6 +374,9 @@
     <ClInclude Include="Testing.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="Stencil.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
