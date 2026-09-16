@@ -31,14 +31,23 @@
     <Filter Include="源文件\Drawable">
       <UniqueIdentifier>{957eb6ff-f28c-4e7c-8e53-a180305d1483}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\Graphics">
-      <UniqueIdentifier>{9b2dc395-f477-45a2-b2be-79adb6f6b710}</UniqueIdentifier>
-    </Filter>
     <Filter Include="imgui">
       <UniqueIdentifier>{e40439ec-fb64-45a5-a1cb-de26adcd8040}</UniqueIdentifier>
     </Filter>
     <Filter Include="shader\headfile">
       <UniqueIdentifier>{879f3fe4-c867-457d-bc77-df97eb387509}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Jobber">
+      <UniqueIdentifier>{c1ea6814-d611-4c36-a18e-d622db342c1f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Jobber">
+      <UniqueIdentifier>{0d62f199-813e-4c18-ab14-48e815ef4489}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Geometry">
+      <UniqueIdentifier>{c6d46ef4-3c90-4981-9972-44a52871f7ec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Geometry">
+      <UniqueIdentifier>{9b2dc395-f477-45a2-b2be-79adb6f6b710}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -135,18 +144,6 @@
     <ClCompile Include="SolidSphere.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
-    <ClCompile Include="Mesh.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
-    <ClCompile Include="PointLight.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
-    <ClCompile Include="Surface.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
-    <ClCompile Include="Vertex.cpp">
-      <Filter>源文件\Drawable</Filter>
-    </ClCompile>
     <ClCompile Include="TestPlane.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
@@ -181,6 +178,42 @@
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="Testing.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Job.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="Step.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="Technique.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="NullPixelShader.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="Mesh.cpp">
+      <Filter>源文件\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="Vertex.cpp">
+      <Filter>源文件\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="PointLight.cpp">
+      <Filter>源文件\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="Surface.cpp">
+      <Filter>源文件\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="Material.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="Model.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="ModelException.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="Node.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
   </ItemGroup>
@@ -261,10 +294,10 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="IndexedTriangleList.h">
-      <Filter>头文件\Graphics</Filter>
+      <Filter>头文件\Geometry</Filter>
     </ClInclude>
     <ClInclude Include="Sphere.h">
-      <Filter>头文件\Graphics</Filter>
+      <Filter>头文件\Geometry</Filter>
     </ClInclude>
     <ClInclude Include="Texture.h">
       <Filter>头文件\Bindable</Filter>
@@ -305,41 +338,29 @@
     <ClInclude Include="SolidSphere.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
-    <ClInclude Include="Mesh.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="ConditionalNoexcept.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Color.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="PointLight.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
-    <ClInclude Include="Vertex.h">
-      <Filter>头文件\Drawable</Filter>
-    </ClInclude>
     <ClInclude Include="App.h">
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="Surface.h">
-      <Filter>头文件\Graphics</Filter>
+      <Filter>头文件\Geometry</Filter>
     </ClInclude>
     <ClInclude Include="BindableCodex.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
     <ClInclude Include="Plane.h">
-      <Filter>头文件\Graphics</Filter>
+      <Filter>头文件\Geometry</Filter>
     </ClInclude>
     <ClInclude Include="TestPlane.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
     <ClInclude Include="TransformCbufDoubleboi.h">
       <Filter>头文件\Bindable</Filter>
-    </ClInclude>
-    <ClInclude Include="Cube.h">
-      <Filter>头文件\Drawable</Filter>
     </ClInclude>
     <ClInclude Include="TestCube.h">
       <Filter>头文件\Drawable</Filter>
@@ -365,9 +386,6 @@
     <ClInclude Include="DynamicConstant.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="ConstantBuffersEx.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="LayoutCodex.h">
       <Filter>头文件</Filter>
     </ClInclude>
@@ -376,6 +394,60 @@
     </ClInclude>
     <ClInclude Include="Stencil.h">
       <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="FrameCommander.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="Job.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="Pass.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="Step.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="Technique.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="NullPixelShader.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="ConstantBuffersEx.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="Cube.h">
+      <Filter>头文件\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh.h">
+      <Filter>头文件\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="PointLight.h">
+      <Filter>头文件\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="Vertex.h">
+      <Filter>头文件\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="PerfLog.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="TechniqueProbe.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="Material.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelException.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Node.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelProbe.h">
+      <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -389,40 +461,49 @@
     </Image>
   </ItemGroup>
   <ItemGroup>
-    <FxCompile Include="PhongPS.hlsl">
+    <FxCompile Include="PhongDif_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongVS.hlsl">
+    <FxCompile Include="PhongDif_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="SolidPS.hlsl">
+    <FxCompile Include="Solid_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="SolidVS.hlsl">
+    <FxCompile Include="Solid_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongPSSpecNormalMap.hlsl">
+    <FxCompile Include="PhongDifSpcNrm_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongPSNormalMap.hlsl">
+    <FxCompile Include="PhongDifNrm_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongVSNormalMap.hlsl">
+    <FxCompile Include="PhongDifNrm_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongPSNormalMapObject.hlsl">
+    <FxCompile Include="Phong_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongPSNotex.hlsl">
+    <FxCompile Include="Phong_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongVSNotex.hlsl">
+    <FxCompile Include="PhongDifSpc_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongPSSpec.hlsl">
+    <FxCompile Include="PhongDifMskSpcNrm_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="PhongPSSpecNormMask.hlsl">
+    <FxCompile Include="PhongDifMskSpcNrm_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="PhongDifSpcNrm_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="PhongDifSpc_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Offset_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>

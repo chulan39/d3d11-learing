@@ -1,5 +1,5 @@
 #include "TransformCbufDoubleboi.h"
-
+/*
 namespace Bind
 {
 	TransformCbufDoubleboi::TransformCbufDoubleboi(Graphics& gfx, const Drawable& parent, UINT slotV, UINT slotP)
@@ -26,4 +26,4 @@ namespace Bind
 	}
 
 	std::unique_ptr<PixelConstantBuffer<TransformCbuf::Transforms>> TransformCbufDoubleboi::pPcbuf;
-}
+}*/

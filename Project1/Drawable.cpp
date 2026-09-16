@@ -1,25 +1,57 @@
 #include "Drawable.h"
 #include "GraphicsThrowMacros.h"
-#include "IndexBuffer.h"
-#include <cassert>
+#include "BindableCommon.h"
+#include "BindableCodex.h"
+#include <assimp/scene.h>
+#include "Material.h"
 
 using namespace Bind;
 
-void Drawable::Draw(Graphics& gfx) const noxnd
+void Drawable::Submit(FrameCommander& frame) const noexcept
 {
-	for (auto& b : binds)
+	for (const auto& tech : techniques)
 	{
-		b->Bind(gfx);
+		tech.Submit(frame, *this);
 	}
-	gfx.DrawIndexed(pIndexBuffer->GetCount());
 }
 
-void Drawable::AddBind(std::shared_ptr<Bindable> bind) noxnd//bind可以指向不同子类如vertexbuffer，indexbuffer等
+Drawable::Drawable(Graphics& gfx, const Material& mat, const aiMesh& mesh, float scale) noexcept
 {
-	if (typeid(*bind) == typeid(IndexBuffer))//因为只有一个indexbuffer，需要特殊处理
+	pVertices = mat.MakeVertexBindable(gfx, mesh, scale);
+	pIndices = mat.MakeIndexBindable(gfx, mesh);
+	pTopology = Bind::Topology::Resolve(gfx);
+
+	for (auto& t : mat.GetTechniques())
 	{
-		assert("Binding multiple index buffers not allowed" && pIndexBuffer == nullptr);
-		pIndexBuffer = &static_cast<IndexBuffer&>(*bind);
+		AddTechnique(std::move(t));
 	}
-	binds.push_back(std::move(bind));
 }
+
+void Drawable::AddTechnique(Technique tech_in) noexcept//bind可以指向不同子类如vertexbuffer，indexbuffer等
+{
+	tech_in.InitializeParentReferences(*this);
+	techniques.push_back(std::move(tech_in));
+}
+
+void Drawable::Bind(Graphics& gfx) const noexcept
+{
+	pTopology->Bind(gfx);
+	pIndices->Bind(gfx);
+	pVertices->Bind(gfx);
+}
+
+void Drawable::Accept(TechniqueProbe& probe)
+{
+	for (auto& t : techniques)
+	{
+		t.Accept(probe);
+	}
+}
+
+UINT Drawable::GetIndexCount() const noxnd
+{
+	return pIndices->GetCount();
+}
+
+Drawable::~Drawable()
+{}

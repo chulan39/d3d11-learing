@@ -1,6 +1,6 @@
 #pragma once
 #include "TransformCbuf.h"
-
+/*
 namespace Bind
 {
 	class TransformCbufDoubleboi : public TransformCbuf
@@ -13,4 +13,4 @@ namespace Bind
 	private:
 		static std::unique_ptr<PixelConstantBuffer<Transforms>> pPcbuf;
 	};
-}
+}*/

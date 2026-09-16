@@ -220,6 +220,7 @@ LRESULT Window::HandleMsg(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) noe
 		return 0;
 		//当聚焦于别的窗口时按键状态清除
 	case WM_KILLFOCUS:
+		kbd.Flush();
 		kbd.ClearState();
 		break;
 		//何时限制和取消限制鼠标

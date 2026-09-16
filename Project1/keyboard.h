@@ -6,6 +6,7 @@
 class Keyboard
 {
 	friend class Window;
+	friend class App;
 public:
 	class Event
 	{
