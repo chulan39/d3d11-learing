@@ -3,6 +3,7 @@
 #include "ConditionalNoexcept.h"
 #include <memory>
 #include <string>
+#include <stdexcept>
 
 class Drawable;
 class TechniqueProbe;
