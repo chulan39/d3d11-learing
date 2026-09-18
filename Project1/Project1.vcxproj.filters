@@ -524,7 +524,7 @@
     <FxCompile Include="Fullscreen_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="Funk_PS.hlsl">
+    <FxCompile Include="Blur_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
