@@ -464,6 +464,9 @@
     <ClInclude Include="RenderTarget.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="BlurPack.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -525,6 +528,9 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="Blur_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="BlurOutline_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
