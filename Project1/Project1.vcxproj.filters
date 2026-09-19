@@ -222,6 +222,12 @@
     <ClCompile Include="DepthStencil.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="FrameCommander.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="Pass.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
