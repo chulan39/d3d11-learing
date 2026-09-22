@@ -650,6 +650,12 @@
     <FxCompile Include="BlurOutline_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="PhongDifMskSpc_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="PhongDifMskSpc_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="LightVectorData.hlsli">
