@@ -49,6 +49,30 @@
     <Filter Include="头文件\Geometry">
       <UniqueIdentifier>{9b2dc395-f477-45a2-b2be-79adb6f6b710}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\Model">
+      <UniqueIdentifier>{9216fcd7-537c-4c30-aa2c-0223b48d6aec}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Model">
+      <UniqueIdentifier>{3790dafc-2d3f-445d-90b2-9b3e1a2d96ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Jobber\Graphlib">
+      <UniqueIdentifier>{7cae347e-e95d-41c7-a416-1658ba3990bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Jobber\Passlib">
+      <UniqueIdentifier>{4ca6fc7c-2a45-4ab0-9403-703f6ac47615}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Jobber\Passlib\Base">
+      <UniqueIdentifier>{76f392f0-8ea8-4f61-9f94-68e2b1e570f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Jobber\Graphlib">
+      <UniqueIdentifier>{e6eae44c-c53d-48b5-94bc-230cf45e830a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Jobber\Passlib">
+      <UniqueIdentifier>{06bb85b0-579c-4cf5-990a-1474479aee96}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="源文件\Jobber\Passlib\Base">
+      <UniqueIdentifier>{4507e7d3-4adc-4834-a569-fcacc4e4af52}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="WinMain.cpp">
@@ -144,9 +168,6 @@
     <ClCompile Include="TestPlane.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
-    <ClCompile Include="TransformCbufDoubleboi.cpp">
-      <Filter>源文件\Bindable</Filter>
-    </ClCompile>
     <ClCompile Include="TestCube.cpp">
       <Filter>源文件\Drawable</Filter>
     </ClCompile>
@@ -189,9 +210,6 @@
     <ClCompile Include="NullPixelShader.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
-    <ClCompile Include="Mesh.cpp">
-      <Filter>源文件\Geometry</Filter>
-    </ClCompile>
     <ClCompile Include="Vertex.cpp">
       <Filter>源文件\Geometry</Filter>
     </ClCompile>
@@ -201,32 +219,74 @@
     <ClCompile Include="Surface.cpp">
       <Filter>源文件\Geometry</Filter>
     </ClCompile>
-    <ClCompile Include="Material.cpp">
-      <Filter>源文件\Jobber</Filter>
-    </ClCompile>
-    <ClCompile Include="Model.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="ModelException.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="Node.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
     <ClCompile Include="GraphicsResource.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
-    <ClCompile Include="RenderTarget.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="Model.cpp">
+      <Filter>源文件\Model</Filter>
     </ClCompile>
-    <ClCompile Include="DepthStencil.cpp">
-      <Filter>源文件</Filter>
+    <ClCompile Include="ModelException.cpp">
+      <Filter>源文件\Model</Filter>
     </ClCompile>
-    <ClCompile Include="FrameCommander.cpp">
-      <Filter>源文件\Jobber</Filter>
+    <ClCompile Include="Node.cpp">
+      <Filter>源文件\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Material.cpp">
+      <Filter>源文件\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="Mesh.cpp">
+      <Filter>源文件\Model</Filter>
+    </ClCompile>
+    <ClCompile Include="BindingPass.cpp">
+      <Filter>源文件\Jobber\Passlib\Base</Filter>
     </ClCompile>
     <ClCompile Include="Pass.cpp">
+      <Filter>源文件\Jobber\Passlib\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="BufferClearPass.cpp">
+      <Filter>源文件\Jobber\Passlib</Filter>
+    </ClCompile>
+    <ClCompile Include="DepthStencil.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="FullscreenPass.cpp">
+      <Filter>源文件\Jobber\Passlib\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderTarget.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderGraph.cpp">
       <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderGraphCompileException.cpp">
+      <Filter>源文件\Jobber\Passlib</Filter>
+    </ClCompile>
+    <ClCompile Include="RenderQueuePass.cpp">
+      <Filter>源文件\Jobber\Passlib\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="StepLinkingProbe.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="TransformCbufScaling.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="ScaleOutlineRenderGraph.cpp">
+      <Filter>源文件\Jobber</Filter>
+    </ClCompile>
+    <ClCompile Include="BlurOutlineRenderGraph.cpp">
+      <Filter>源文件\Jobber\Graphlib</Filter>
+    </ClCompile>
+    <ClCompile Include="HorizontalBlurPass.cpp">
+      <Filter>源文件\Jobber\Passlib</Filter>
+    </ClCompile>
+    <ClCompile Include="VerticalBlurPass.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="Source.cpp">
+      <Filter>源文件\Jobber\Passlib\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="Sink.cpp">
+      <Filter>源文件\Jobber\Passlib\Base</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -371,9 +431,6 @@
     <ClInclude Include="TestPlane.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
-    <ClInclude Include="TransformCbufDoubleboi.h">
-      <Filter>头文件\Bindable</Filter>
-    </ClInclude>
     <ClInclude Include="TestCube.h">
       <Filter>头文件\Drawable</Filter>
     </ClInclude>
@@ -407,13 +464,7 @@
     <ClInclude Include="Stencil.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
-    <ClInclude Include="FrameCommander.h">
-      <Filter>头文件\Jobber</Filter>
-    </ClInclude>
     <ClInclude Include="Job.h">
-      <Filter>头文件\Jobber</Filter>
-    </ClInclude>
-    <ClInclude Include="Pass.h">
       <Filter>头文件\Jobber</Filter>
     </ClInclude>
     <ClInclude Include="Step.h">
@@ -431,9 +482,6 @@
     <ClInclude Include="Cube.h">
       <Filter>头文件\Geometry</Filter>
     </ClInclude>
-    <ClInclude Include="Mesh.h">
-      <Filter>头文件\Geometry</Filter>
-    </ClInclude>
     <ClInclude Include="PointLight.h">
       <Filter>头文件\Geometry</Filter>
     </ClInclude>
@@ -446,32 +494,95 @@
     <ClInclude Include="TechniqueProbe.h">
       <Filter>头文件\Jobber</Filter>
     </ClInclude>
-    <ClInclude Include="Material.h">
-      <Filter>头文件\Jobber</Filter>
-    </ClInclude>
-    <ClInclude Include="Model.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="ModelException.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="Node.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="ModelProbe.h">
-      <Filter>头文件</Filter>
-    </ClInclude>
     <ClInclude Include="DepthStencil.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
     <ClInclude Include="GraphicsResource.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="Material.h">
+      <Filter>头文件\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Mesh.h">
+      <Filter>头文件\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Model.h">
+      <Filter>头文件\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelException.h">
+      <Filter>头文件\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="ModelProbe.h">
+      <Filter>头文件\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Node.h">
+      <Filter>头文件\Model</Filter>
+    </ClInclude>
+    <ClInclude Include="Pass.h">
+      <Filter>头文件\Jobber\Passlib\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="BindingPass.h">
+      <Filter>头文件\Jobber\Passlib\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="BufferClearPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="BufferResource.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="FullscreenPass.h">
+      <Filter>头文件\Jobber\Passlib\Base</Filter>
+    </ClInclude>
     <ClInclude Include="RenderTarget.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="LambertianPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderGraph.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderGraphCompileException.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="RenderQueuePass.h">
+      <Filter>头文件\Jobber\Passlib\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="StepLinkingProbe.h">
+      <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="OutlineDrawingPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="OutlineMaskGenerationPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="TransformCbufScaling.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="TestModelProbe.h">
       <Filter>头文件</Filter>
     </ClInclude>
-    <ClInclude Include="BlurPack.h">
+    <ClInclude Include="BlurOutlineDrawingPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="BlurOutlineRenderGraph.h">
+      <Filter>头文件\Jobber\Graphlib</Filter>
+    </ClInclude>
+    <ClInclude Include="HorizontalBlurPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="ScaleOutlineRenderGraph.h">
       <Filter>头文件\Jobber</Filter>
+    </ClInclude>
+    <ClInclude Include="VerticalBlurPass.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="Sink.h">
+      <Filter>头文件\Jobber\Passlib\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="Source.h">
+      <Filter>头文件\Jobber\Passlib\Base</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

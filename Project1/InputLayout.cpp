@@ -24,7 +24,7 @@ namespace Bind
 	{
 		return layout;
 	}
-	void InputLayout::Bind(Graphics& gfx) noexcept
+	void InputLayout::Bind(Graphics& gfx) noxnd
 	{
 		GetContext(gfx)->IASetInputLayout(pInputLayout.Get());
 	}

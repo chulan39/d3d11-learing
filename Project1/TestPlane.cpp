@@ -1,7 +1,6 @@
 #include "TestPlane.h"
 #include "Plane.h"
 #include "BindableCommon.h"
-#include "TransformCbufDoubleboi.h"
 #include "imgui/imgui.h"
 
 TestPlane::TestPlane(Graphics& gfx, float size, DirectX::XMFLOAT4 color)

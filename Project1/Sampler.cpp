@@ -20,9 +20,10 @@ namespace Bind
 		GFX_THROW_INFO(GetDevice(gfx)->CreateSamplerState(&samplerDesc, &pSampler));//控制可使用的 Mipmap 层级范围。这里允许从最小层级到最大层级
 	}
 
-	void Sampler::Bind(Graphics& gfx) noexcept
+	void Sampler::Bind(Graphics& gfx) noxnd
 	{
-		GetContext(gfx)->PSSetSamplers(0u, 1u, pSampler.GetAddressOf());
+		INFOMAN_NOHR(gfx);
+		GFX_THROW_INFO_ONLY(GetContext(gfx)->PSSetSamplers(0, 1, pSampler.GetAddressOf()));
 	}
 	std::shared_ptr<Sampler> Sampler::Resolve(Graphics& gfx, bool anisoEnable, bool reflect)
 	{
