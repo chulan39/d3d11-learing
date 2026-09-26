@@ -644,9 +644,6 @@
     <FxCompile Include="Fullscreen_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="Blur_PS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
     <FxCompile Include="BlurOutline_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
@@ -654,6 +651,9 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="PhongDifMskSpc_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Blur_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
