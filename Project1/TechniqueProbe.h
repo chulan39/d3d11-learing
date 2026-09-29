@@ -11,6 +11,7 @@ class Step;
 class TechniqueProbe
 {
 public:
+	virtual ~TechniqueProbe() {}
 	// TODO: add callback for visiting each mesh
 	void SetTechnique(Technique* pTech_in)
 	{

@@ -270,23 +270,23 @@
     <ClCompile Include="TransformCbufScaling.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
-    <ClCompile Include="ScaleOutlineRenderGraph.cpp">
-      <Filter>源文件\Jobber</Filter>
-    </ClCompile>
     <ClCompile Include="BlurOutlineRenderGraph.cpp">
       <Filter>源文件\Jobber\Graphlib</Filter>
     </ClCompile>
     <ClCompile Include="HorizontalBlurPass.cpp">
       <Filter>源文件\Jobber\Passlib</Filter>
     </ClCompile>
-    <ClCompile Include="VerticalBlurPass.cpp">
-      <Filter>源文件\Bindable</Filter>
-    </ClCompile>
     <ClCompile Include="Source.cpp">
       <Filter>源文件\Jobber\Passlib\Base</Filter>
     </ClCompile>
     <ClCompile Include="Sink.cpp">
       <Filter>源文件\Jobber\Passlib\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="ScaleOutlineRenderGraph.cpp">
+      <Filter>源文件\Jobber\Graphlib</Filter>
+    </ClCompile>
+    <ClCompile Include="VerticalBlurPass.cpp">
+      <Filter>源文件\Jobber\Passlib</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -572,17 +572,20 @@
     <ClInclude Include="HorizontalBlurPass.h">
       <Filter>头文件\Jobber\Passlib</Filter>
     </ClInclude>
-    <ClInclude Include="ScaleOutlineRenderGraph.h">
-      <Filter>头文件\Jobber</Filter>
-    </ClInclude>
-    <ClInclude Include="VerticalBlurPass.h">
-      <Filter>头文件\Bindable</Filter>
-    </ClInclude>
     <ClInclude Include="Sink.h">
       <Filter>头文件\Jobber\Passlib\Base</Filter>
     </ClInclude>
     <ClInclude Include="Source.h">
       <Filter>头文件\Jobber\Passlib\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="ChiliWRL.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ScaleOutlineRenderGraph.h">
+      <Filter>头文件\Jobber\Graphlib</Filter>
+    </ClInclude>
+    <ClInclude Include="VerticalBlurPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -654,6 +657,15 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="Blur_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Test1_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Test2_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Test_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
