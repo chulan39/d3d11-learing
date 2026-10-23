@@ -68,7 +68,7 @@ ScriptCommander::ScriptCommander(const std::vector<std::string>& args)
 		}
 	}
 }
-
+//输出
 void ScriptCommander::Publish(std::string path) const
 {
 	namespace fs = std::filesystem;

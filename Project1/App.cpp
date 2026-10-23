@@ -8,7 +8,7 @@
 #include "Testing.h"
 #include "PerfLog.h"
 #include "TestModelProbe.h"
-
+#include "Camera.h"
 
 namespace dx = DirectX;
 
@@ -19,7 +19,9 @@ App::App(const std::string& commandLine)
 	scriptCommander(TokenizeQuoted(commandLine)),
 	light(wnd.Gfx())
 {
-	D3DTestScratchPad(wnd);
+	cameras.AddCamera(std::make_unique<Camera>(wnd.Gfx(), "A", dx::XMFLOAT3{ -13.5f,6.0f,3.5f }, 0.0f, PI / 2.0f));
+	cameras.AddCamera(std::make_unique<Camera>(wnd.Gfx(), "B", dx::XMFLOAT3{ -13.5f,28.8f,-6.4f }, PI / 180.0f * 13.0f, PI / 180.0f * 61.0f));
+
 	cube.SetPos( { 4.0f,0.0f,0.0f } );
 	cube2.SetPos( { 0.0f,4.0f,0.0f } );
 	nano.SetRootTransform(
@@ -37,8 +39,7 @@ App::App(const std::string& commandLine)
 	sponza.LinkTechniques(rg);
 	gobber.LinkTechniques(rg);
 	nano.LinkTechniques(rg);
-
-	wnd.Gfx().SetProjection(dx::XMMatrixPerspectiveLH(1.0f, 9.0f / 16.0f, 0.5f, 400.0f));
+	cameras.LinkTechniques(rg);
 }
 
 void App::HandleInput(float dt)
@@ -76,71 +77,71 @@ void App::HandleInput(float dt)
 		{
 			if (wnd.kbd.KeyIsPressed('W'))
 			{
-				cam.Translate({ 0.0f,0.0f,dt * cam.speedFactor });
+				cameras->Translate({ 0.0f,0.0f,dt * cameras->speedFactor });
 			}
 			if (wnd.kbd.KeyIsPressed('A'))
 			{
-				cam.Translate({ -dt * cam.speedFactor,0.0f,0.0f });
+				cameras->Translate({ -dt * cameras->speedFactor,0.0f,0.0f });
 			}
 			if (wnd.kbd.KeyIsPressed('S'))
 			{
-				cam.Translate({ 0.0f,0.0f,-dt * cam.speedFactor });
+				cameras->Translate({ 0.0f,0.0f,-dt * cameras->speedFactor });
 			}
 			if (wnd.kbd.KeyIsPressed('D'))
 			{
-				cam.Translate({ dt * cam.speedFactor,0.0f,0.0f });
+				cameras->Translate({ dt * cameras->speedFactor,0.0f,0.0f });
 			}
 			if (wnd.kbd.KeyIsPressed(VK_SPACE))
 			{
-				cam.Translate({ 0.0f,dt * cam.speedFactor,0.0f });
+				cameras->Translate({ 0.0f,dt * cameras->speedFactor,0.0f });
 			}
 			if (wnd.kbd.KeyIsPressed(VK_CONTROL))
 			{
-				cam.Translate({ 0.0f,-dt * cam.speedFactor,0.0f });
+				cameras->Translate({ 0.0f,-dt * cameras->speedFactor,0.0f });
 			}
 		}
 		else
 		{
 			if (wnd.kbd.KeyIsPressed('W'))
 			{
-				cam.Translate({ 0.0f,0.0f,dt });
+				cameras->Translate({ 0.0f,0.0f,dt });
 			}
 			if (wnd.kbd.KeyIsPressed('A'))
 			{
-				cam.Translate({ -dt ,0.0f,0.0f });
+				cameras->Translate({ -dt,0.0f,0.0f });
 			}
 			if (wnd.kbd.KeyIsPressed('S'))
 			{
-				cam.Translate({ 0.0f,0.0f,-dt });
+				cameras->Translate({ 0.0f,0.0f,-dt });
 			}
 			if (wnd.kbd.KeyIsPressed('D'))
 			{
-				cam.Translate({ dt,0.0f,0.0f });
+				cameras->Translate({ dt,0.0f,0.0f });
 			}
 			if (wnd.kbd.KeyIsPressed(VK_SPACE))
 			{
-				cam.Translate({ 0.0f,dt,0.0f });
+				cameras->Translate({ 0.0f,dt,0.0f });
 			}
 			if (wnd.kbd.KeyIsPressed(VK_CONTROL))
 			{
-				cam.Translate({ 0.0f,-dt,0.0f });
+				cameras->Translate({ 0.0f,-dt,0.0f });
 			}
 		}
-	}
-	while (const auto delta = wnd.mouse.ReadRawDelta())//控制视角方向
-	{
-		if (!wnd.CursorEnabled())
+		while (const auto delta = wnd.mouse.ReadRawDelta())//控制视角方向
 		{
-			cam.Rotate((float)delta->x, (float)delta->y);
+			if (!wnd.CursorEnabled())
+			{
+				cameras->Rotate((float)delta->x, (float)delta->y);
+			}
 		}
 	}
 }
 
-void App::DoFrame( float dt )
+void App::DoFrame(float dt)
 {
 	wnd.Gfx().BeginFrame( 0.07f,0.0f,0.12f );
-	wnd.Gfx().SetCamera( cam.GetMatrix() );
-	light.Bind( wnd.Gfx(),cam.GetMatrix() );
+	cameras->BindToGraphics(wnd.Gfx());
+	light.Bind(wnd.Gfx(), cameras->GetMatrix());
 		
 	light.Submit();
 	cube.Submit();
@@ -148,6 +149,7 @@ void App::DoFrame( float dt )
 	cube2.Submit();
 	gobber.Submit();
 	nano.Submit();
+	cameras.Submit();
 
 	rg.Execute( wnd.Gfx() );
 	
@@ -158,7 +160,7 @@ void App::DoFrame( float dt )
 	sponzeProbe.SpawnWindow(sponza);
 	gobberProbe.SpawnWindow(gobber);
 	nanoProbe.SpawnWindow(nano);
-	cam.SpawnControlWindow();
+	cameras.SpawnWindow(wnd.Gfx());
 	light.SpawnControlWindow();
 	ShowImguiDemoWindow();
 	cube.SpawnControlWindow(wnd.Gfx(), "Cube 1");
