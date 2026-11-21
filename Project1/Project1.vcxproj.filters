@@ -611,6 +611,9 @@
     <ClInclude Include="Frustum.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="WireframePass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
