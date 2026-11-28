@@ -37,8 +37,10 @@ namespace Bind
 	{
 		//DirectX HLSL 默认矩阵是按列存储，而 C++ 里是按行存储，所以要转置。
 		assert(pParent != nullptr);
-		const auto modelView = pParent->GetTransformXM() * gfx.GetCamera();
+		const auto model = pParent->GetTransformXM();
+		const auto modelView = model * gfx.GetCamera();
 		return {
+			DirectX::XMMatrixTranspose(model),
 			DirectX::XMMatrixTranspose(modelView),
 			DirectX::XMMatrixTranspose(
 				modelView * gfx.GetProjection()

@@ -303,6 +303,9 @@
     <ClCompile Include="ShadowCameraCBuf.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
+    <ClCompile Include="ShadowSampler.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -626,6 +629,9 @@
     <ClInclude Include="ShadowCameraCBuf.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
+    <ClInclude Include="ShadowSampler.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -705,6 +711,12 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="Test_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="ShadowTest_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="ShadowTest_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>

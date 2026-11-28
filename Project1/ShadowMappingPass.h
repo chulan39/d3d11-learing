@@ -27,7 +27,8 @@ namespace Rgph
 			RenderQueuePass(std::move(name))
 		{
 			using namespace Bind;
-			depthStencil = std::make_unique<ShaderInputDepthStencil>(gfx, 3, DepthStencil::Usage::ShadowDepth);
+			pShadowMap = std::make_shared<ShaderInputDepthStencil>(gfx, 3, DepthStencil::Usage::ShadowDepth);
+			depthStencil = pShadowMap;
 			AddBind(VertexShader::Resolve(gfx, "Solid_VS.cso"));
 			AddBind(NullPixelShader::Resolve(gfx));
 			AddBind(Stencil::Resolve(gfx, Stencil::Mode::Off));
@@ -36,6 +37,7 @@ namespace Rgph
 		}
 		void Execute(Graphics& gfx) const noxnd override
 		{
+			pShadowMap->Unbind(gfx);
 			depthStencil->Clear(gfx);
 			pShadowCamera->BindToGraphics(gfx);
 			RenderQueuePass::Execute(gfx);
@@ -45,6 +47,7 @@ namespace Rgph
 			depthStencil->ToSurface(gfx).Save(path);
 		}
 	private:
+		std::shared_ptr<Bind::ShaderInputDepthStencil> pShadowMap;
 		const Camera* pShadowCamera = nullptr;
 	};
 }

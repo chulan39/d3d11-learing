@@ -221,6 +221,13 @@ namespace Bind
 		GFX_THROW_INFO_ONLY(GetContext(gfx)->PSSetShaderResources(slot, 1u, pShaderResourceView.GetAddressOf()));
 	}
 
+	void ShaderInputDepthStencil::Unbind(Graphics& gfx) noxnd
+	{
+		INFOMAN_NOHR(gfx);
+		ID3D11ShaderResourceView* null = nullptr;
+		GFX_THROW_INFO_ONLY(GetContext(gfx)->PSSetShaderResources(slot, 1u, &null));
+	}
+
 
 	OutputOnlyDepthStencil::OutputOnlyDepthStencil(Graphics& gfx)
 		:
