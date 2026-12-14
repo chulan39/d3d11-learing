@@ -1,4 +1,4 @@
-cbuffer PointLightCBuf
+cbuffer PointLightCBuf : register(b0)//指定寄存器防止编译顺序出错
 {
     float3 viewLightPos;
     float3 ambient;

@@ -686,7 +686,7 @@
     <FxCompile Include="PhongDifSpc_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
-    <FxCompile Include="Offset_VS.hlsl">
+    <FxCompile Include="Offset_VS_deprecated.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="Fullscreen_VS.hlsl">
@@ -702,15 +702,6 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="Blur_PS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="Test1_VS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="Test2_VS.hlsl">
-      <Filter>shader</Filter>
-    </FxCompile>
-    <FxCompile Include="Test_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="ShadowTest_PS.hlsl">
@@ -734,5 +725,11 @@
       <Filter>shader\headfile</Filter>
     </None>
     <None Include="process.json" />
+    <None Include="VShadow.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
+    <None Include="PShadow.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
   </ItemGroup>
 </Project>

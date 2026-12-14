@@ -2,19 +2,17 @@
 #include "LightVectorData.hlsli"
 
 #include "PointLight.hlsli"
+#include "PShadow.hlsli"
 
-cbuffer ObjectCBuf
+cbuffer ObjectCBuf : register(b1)
 {
     float3 specularColor;
     float specularWeight;
     float specularGloss;
 };
 
-Texture2D tex;
-Texture2D smap : register(t3);
-
-SamplerState splr;
-SamplerState ssam;
+Texture2D tex : register(t0);
+SamplerState splr : register(s0);
 
 
 float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float2 tc : Texcoord, float3 spos : ShadowPosition) : SV_Target
@@ -23,7 +21,7 @@ float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float2 tc
     float3 specular;
     
     // shadow map test
-    if (smap.Sample(ssam, spos.xy).r > spos.z - 0.005f)//阴影偏差
+    if (ShadowUnoccluded(spos))//阴影偏差
     {
         // renormalize interpolated normal
         viewNormal = normalize(viewNormal);
@@ -38,7 +36,7 @@ float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float2 tc
     }
     else
     {
-        diffuse = specular = float3(0.0f, 0.0f, 0.0f);
+        diffuse = specular = 0.0f;
     }
 	// final color
     return float4(saturate((diffuse + ambient) * tex.Sample(splr, tc).rgb + specular), 1.0f);
