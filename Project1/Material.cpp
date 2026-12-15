@@ -164,7 +164,7 @@ modelPath(path.string())
 		techniques.push_back( std::move( outline ) );
 	}
 	// shadow map technique
-	/* {
+	{
 		Technique map{ "ShadowMap",Chan::shadow,true };
 		{
 			Step draw("shadowMap");
@@ -179,7 +179,7 @@ modelPath(path.string())
 			map.AddStep(std::move(draw));
 		}
 		techniques.push_back(std::move(map));
-	}*/
+	}
 }
 
 Dvtx::VertexBuffer Material::ExtractVertices(const aiMesh& mesh) const noexcept
