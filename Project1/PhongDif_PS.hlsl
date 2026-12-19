@@ -21,7 +21,8 @@ float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float2 tc
     float3 specular;
     
     // shadow map test
-    if (ShadowUnoccluded(spos))
+    const float shadowLevel = Shadow(spos);
+    if (shadowLevel != 0.0f)
     {
         // normalize the mesh normal
         viewNormal = normalize(viewNormal);
@@ -36,6 +37,9 @@ float4 main(float3 viewFragPos : Position, float3 viewNormal : Normal, float2 tc
             diffuseColor * diffuseIntensity * specularColor, specularWeight, viewNormal,
             lv.vToL, viewFragPos, att, specularGloss
         );
+        // scale by shadow level
+        diffuse *= shadowLevel;
+        specular *= shadowLevel;
     }
     else
     {

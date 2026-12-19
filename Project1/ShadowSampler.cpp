@@ -13,6 +13,7 @@ namespace Bind
 		samplerDesc.BorderColor[0] = 1.0f;
 		samplerDesc.AddressU = D3D11_TEXTURE_ADDRESS_BORDER;//在0到1范围外进行采样则返回一个自己固定的值
 		samplerDesc.AddressV = D3D11_TEXTURE_ADDRESS_BORDER;
+		samplerDesc.Filter = D3D11_FILTER_MIN_MAG_MIP_LINEAR;
 
 		GFX_THROW_INFO(GetDevice(gfx)->CreateSamplerState(&samplerDesc, &pSampler));
 	}
