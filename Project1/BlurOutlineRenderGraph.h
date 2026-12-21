@@ -10,6 +10,8 @@ namespace Bind
 {
 	class Bindable;
 	class RenderTarget;
+	class ShadowSampler;
+	class ShadowRasterizer;
 }
 
 namespace Rgph
@@ -18,11 +20,13 @@ namespace Rgph
 	{
 	public:
 		BlurOutlineRenderGraph(Graphics& gfx);
-		void RenderWidgets(Graphics& gfx);
+		void RenderWindows(Graphics& gfx);
 		void DumpShadowMap(Graphics& gfx, const std::string& path);
 		void BindMainCamera(Camera& cam);
 		void BindShadowCamera(Camera& cam);
 	private:
+		void RenderKernelWindow(Graphics& gfx);
+		void RenderShadowWindow(Graphics& gfx);
 		// private functions
 		void SetKernelGauss(int radius, float sigma) noxnd;
 		void SetKernelBox(int radius) noxnd;
@@ -37,5 +41,8 @@ namespace Rgph
 		float sigma = 2.0f;
 		std::shared_ptr<Bind::CachingPixelConstantBufferEx> blurKernel;
 		std::shared_ptr<Bind::CachingPixelConstantBufferEx> blurDirection;
+		std::shared_ptr<Bind::CachingPixelConstantBufferEx> shadowControl;
+		std::shared_ptr<Bind::ShadowSampler> shadowSampler;
+		std::shared_ptr<Bind::ShadowRasterizer> shadowRasterizer;
 	};
 }

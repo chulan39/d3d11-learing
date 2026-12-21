@@ -306,6 +306,9 @@
     <ClCompile Include="ShadowSampler.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
+    <ClCompile Include="ShadowRasterizer.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -630,6 +633,9 @@
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
     <ClInclude Include="ShadowSampler.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="ShadowRasterizer.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
   </ItemGroup>
