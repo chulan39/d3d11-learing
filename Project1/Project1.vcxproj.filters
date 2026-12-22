@@ -737,5 +737,11 @@
     <None Include="PShadow.hlsli">
       <Filter>shader\headfile</Filter>
     </None>
+    <None Include="PShadow_Dynamic.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
+    <None Include="PShadow_Static.hlsli">
+      <Filter>shader\headfile</Filter>
+    </None>
   </ItemGroup>
 </Project>

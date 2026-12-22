@@ -13,10 +13,7 @@ namespace Bind
 		}
 		// pre-bind something to both sampler slots by default so that no slot is unbound during drawing
 		SetBilinear(true);
-		SetHwPcf(false);
-		Bind(gfx);
 		SetHwPcf(true);
-		Bind(gfx);
 	}
 
 	void ShadowSampler::SetBilinear(bool bilin)

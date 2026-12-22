@@ -28,8 +28,7 @@ namespace Rgph
 			RegisterSink(DirectBufferSink<DepthStencil>::Make("depthStencil", depthStencil));
 			//RegisterSink(DirectBindableSink<Bind::Bindable>::Make("shadowMap", pShadowMap));
 			AddBindSink<Bind::Bindable>("shadowMap");
-			AddBindSink<Bind::Bindable>("shadowControl");
-			AddBindSink<Bind::Bindable>("shadowSampler");
+			AddBind(std::make_shared<Bind::ShadowSampler>(gfx));
 			RegisterSource(DirectBufferSource<RenderTarget>::Make("renderTarget", renderTarget));
 			RegisterSource(DirectBufferSource<DepthStencil>::Make("depthStencil", depthStencil));
 			AddBind(Stencil::Resolve(gfx, Stencil::Mode::Off));

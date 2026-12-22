@@ -9,9 +9,9 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 | 最近更新 | 2026-12-22 |
 | 学习方式 | 跟随 GitHub 课程，学习者亲自编写和修改代码 |
 | 课程位置 | 尚未提供课程链接、章节及视频时间点 |
-| 上次学习停点 | 已讲解 ShadowRasterizer 的 Pre Bias、Slope Bias、Clamp 与 HLSL Post Bias 的区别及计算公式 |
-| 待排查问题 | 当前源码及现有 Phong_PS.cso 静态核对，运行画面待验证；ShadowTest 输出路径及 ShadowDepth usage 转发仍需核对 |
-| 下一步 | 对比 Shadows 窗口中的 Pre/Post Bias、Slope Bias 与 Clamp，观察倾斜表面自阴影和接触阴影 |
+| 上次学习停点 | 已讲解由动态阴影调试模式切换至静态 3×3 硬件 PCF 和固定光栅化偏差 |
+| 待排查问题 | 现有 Phong_PS.cso 反汇编确认 9 条比较采样指令，当前画面待验证；动态 HLSL 的 CPU 控制资源已移除，ShadowDepth usage 转发仍遗漏 |
+| 下一步 | 观察固定 3×3 PCF 与光栅化偏差 50/2.0/0.1 的效果 |
 
 ## 学习基础与关注点
 
@@ -42,3 +42,4 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 | 2026-12-19 | PShadow.hlsli、ShadowSampler.cpp（9147424 后未提交改动） | 已讲解 SampleCmpLevelZero 先比较再插值、5×5 采样、unroll 和深度范围判断；本轮静态核对 | 验证边缘和性能变化 |
 | 2026-12-21 | 29a8c5b 后的未提交修改 | 已讲解 Shadows 控制窗口到 b2/s1/s2 的数据流、四种 sampler 状态和位掩码；反汇编现有 Phong_PS.cso 确认比较与普通采样均已展开、常量布局为 0/4/8 字节 | 实际切换模式并观察阴影 |
 | 2026-12-22 | ShadowRasterizer 与 ShadowMappingPass | 已讲解光栅化深度偏差公式、斜率项和 Clamp 上限，以及与 PS 比较偏差的关系；源码核对确认 ShadowDepth usage 转发仍遗漏 | 验证各偏差项对实际画面的影响 |
+| 2026-12-22 | 569e8c9 后的未提交改动 | 已讲解静态与动态阴影实现拆分、固定 3×3 比较采样和 Pass 自持资源；现有 Phong_PS.cso 含 9 条比较采样指令 | 验证固定配置画面 |
