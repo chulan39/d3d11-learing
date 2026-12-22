@@ -30,16 +30,16 @@ App::App(const std::string& commandLine)
 		dx::XMMatrixRotationY(PI / 2.f) *
 		dx::XMMatrixTranslation(27.f, -0.56f, 1.7f)
 	);
-	gobber.SetRootTransform(
-		dx::XMMatrixRotationY(-PI / 2.f) *
-		dx::XMMatrixTranslation(-8.f, 10.f, 0.f)
-	);
+	//gobber.SetRootTransform(
+	//	dx::XMMatrixRotationY(-PI / 2.f) *
+	//	dx::XMMatrixTranslation(-8.f, 10.f, 0.f)
+	//);
 
 	cube.LinkTechniques(rg);
 	cube2.LinkTechniques(rg);
 	light.LinkTechniques(rg);
 	sponza.LinkTechniques(rg);
-	gobber.LinkTechniques(rg);
+	//gobber.LinkTechniques(rg);
 	nano.LinkTechniques(rg);
 	cameras.LinkTechniques(rg);
 
@@ -154,7 +154,7 @@ void App::DoFrame(float dt)
 	cube.Submit(Chan::main);
 	sponza.Submit(Chan::main);
 	cube2.Submit(Chan::main);
-	gobber.Submit(Chan::main);
+	//gobber.Submit(Chan::main);
 	nano.Submit(Chan::main);
 	cameras.Submit(Chan::main);
 
@@ -162,7 +162,7 @@ void App::DoFrame(float dt)
 	cube.Submit(Chan::shadow);
 	sponza.Submit(Chan::shadow);
 	cube2.Submit(Chan::shadow);
-	gobber.Submit(Chan::shadow);
+	//gobber.Submit(Chan::shadow);
 	nano.Submit(Chan::shadow);
 
 	rg.Execute( wnd.Gfx() );
@@ -175,10 +175,10 @@ void App::DoFrame(float dt)
 	
 	// imgui windows
 	static MP sponzeProbe{ "Sponza" };
-	static MP gobberProbe{ "Gobber" };
+	//static MP gobberProbe{ "Gobber" };
 	static MP nanoProbe{ "Nano" };
 	sponzeProbe.SpawnWindow(sponza);
-	gobberProbe.SpawnWindow(gobber);
+	//gobberProbe.SpawnWindow(gobber);
 	nanoProbe.SpawnWindow(nano);
 	cameras.SpawnWindow(wnd.Gfx());
 	light.SpawnControlWindow();

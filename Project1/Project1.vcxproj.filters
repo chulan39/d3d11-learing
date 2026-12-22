@@ -309,6 +309,12 @@
     <ClCompile Include="ShadowRasterizer.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
+    <ClCompile Include="CubeTexture.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
+    <ClCompile Include="SkyboxTransformCbuf.cpp">
+      <Filter>源文件\Bindable</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -638,6 +644,15 @@
     <ClInclude Include="ShadowRasterizer.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
+    <ClInclude Include="CubeTexture.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
+    <ClInclude Include="SkyboxPass.h">
+      <Filter>头文件\Jobber\Passlib</Filter>
+    </ClInclude>
+    <ClInclude Include="SkyboxTransformCbuf.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -714,6 +729,12 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="ShadowTest_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Skybox_VS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Skybox_PS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
