@@ -653,6 +653,9 @@
     <ClInclude Include="SkyboxTransformCbuf.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
+    <ClInclude Include="Viewport.h">
+      <Filter>头文件\Bindable</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -735,6 +738,9 @@
       <Filter>shader</Filter>
     </FxCompile>
     <FxCompile Include="Skybox_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
+    <FxCompile Include="Shadow_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
   </ItemGroup>
