@@ -749,6 +749,9 @@
     <FxCompile Include="Shadow_VS.hlsl">
       <Filter>shader</Filter>
     </FxCompile>
+    <FxCompile Include="Shadow_PS.hlsl">
+      <Filter>shader</Filter>
+    </FxCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="LightVectorData.hlsli">
