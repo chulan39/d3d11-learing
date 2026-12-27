@@ -6,12 +6,12 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 
 | 项目 | 记录 |
 | --- | --- |
-| 最近更新 | 2026-12-24 |
+| 最近更新 | 2026-12-27 |
 | 学习方式 | 跟随 GitHub 课程，学习者亲自编写和修改代码 |
 | 课程位置 | 尚未提供课程链接、章节及视频时间点 |
-| 上次学习停点 | 学习者反馈逐像素径向深度修复了阴影贴图，但画面出现摩尔纹，已回退；已讲解比较端偏差和投影深度方案 |
+| 上次学习停点 | 已验证独立安装的 Python 3.15 与 NumPy 2.5.5 能运行学习者修正后的脚本，读取 test.npy |
 | 待排查问题 | 逐像素方案的摩尔纹疑为自阴影，待对照验证；回退后仍使用顶点径向深度；天空盒 VS 已补回，旧路径的 ShadowDepth usage 转发仍遗漏 |
-| 下一步 | 对照逐像素深度下的无阴影与不同采样偏差结果，观察条纹与接触阴影 |
+| 下一步 | 可继续追踪 cnpy::npy_save 的文件头和数据布局，或按上次计划验证阴影偏差与摩尔纹 |
 
 ## 学习基础与关注点
 
@@ -57,3 +57,9 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 | 2026-12-24 | FXC X4530 | 已核对新 VS、PS 与 Pass 绑定，FXC 在 ps_4_0_level_9_1 和 9_3 复现错误，ps_4_0、ps_5_0、vs_5_0 独立编译通过，SM 5.0 接口匹配 | 工程重建和画面待验证 |
 | 2026-12-24 | DrawIndexed 着色器连接异常 | 更正上轮接口匹配判断，SM 5.0 独立编译通过但 VS 输出 Position 在 o1，PS 从 v0 读取；已核对项目 ShaderBins 及天空盒对照 | 调整字段顺序后待验证 |
 | 2026-12-24 | 点光源阴影摩尔纹 | 学习者确认贴图恢复后出现条纹并回退；已核对当前 NullPixelShader 和无偏差的比较值，讲解采样端偏差与普通投影深度替代方案 | 验证自阴影判断 |
+| 2026-12-27 | hw3d.args.json、process.json、ScriptCommander.cpp | 已讲解 --commands 参数、nlohmann::json 解析、按序分派及 Completion 退出，静态核对 run-tests 会写入 test.npy | 追踪具体命令参数 |
+| 2026-12-27 | PowerShell 启动命令 | 已核对 Project1.exe、process.json 和测试模型位于项目工作目录，已讲解 --commands 调用方式 | 学习者可自行运行并检查完成弹窗和 test.npy |
+| 2026-12-27 | Testing.cpp 的 TestNumpy | 已用 PowerShell 读取实际 test.npy，核对 3×2 的 int32 数组和按行排列的六个值 | 可继续学习 NPY 格式 |
+| 2026-12-27 | VS Code 中读取 test.npy | 已讲解用 Python 标准库 struct 读取当前文件及通过选定的解释器安装 NumPy，Python 运行待验证 | 对照 TestNumpy 写入值 |
+| 2026-12-27 | uv 虚拟环境与 VS Code | 已用 .local/.venv 的 Python 和 NumPy 2.5.5 读取 test.npy，数组与 C++ 写入一致；外部 Python 脚本第 3 行路径缺少引号 | 学习者选择解释器并修正路径后验证 |
+| 2026-12-27 | Python 3.15 与 NumPy | 已用独立安装的 Python 运行修正后的脚本，输出 3×2 int32 数组，与 TestNumpy 一致 | VS Code 可选择 Python315 解释器 |

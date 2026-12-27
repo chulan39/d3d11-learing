@@ -9,6 +9,7 @@
 #include "DepthStencil.h"
 #include "ShadowCameraCBuf.h"
 #include "ShadowSampler.h"
+#include "Sampler.h"
 
 class Graphics;
 
@@ -29,6 +30,7 @@ namespace Rgph
 			//RegisterSink(DirectBindableSink<Bind::Bindable>::Make("shadowMap", pShadowMap));
 			AddBindSink<Bind::Bindable>("shadowMap");
 			AddBind(std::make_shared<Bind::ShadowSampler>(gfx));
+			AddBind(std::make_shared<Bind::Sampler>(gfx, Bind::Sampler::Type::Anisotropic, false, 2));
 			RegisterSource(DirectBufferSource<RenderTarget>::Make("renderTarget", renderTarget));
 			RegisterSource(DirectBufferSource<DepthStencil>::Make("depthStencil", depthStencil));
 			AddBind(Stencil::Resolve(gfx, Stencil::Mode::Off));

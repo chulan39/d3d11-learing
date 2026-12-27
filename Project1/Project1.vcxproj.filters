@@ -315,6 +315,9 @@
     <ClCompile Include="SkyboxTransformCbuf.cpp">
       <Filter>源文件\Bindable</Filter>
     </ClCompile>
+    <ClCompile Include="cnpy.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="WindowsMessageMap.h">
@@ -656,6 +659,9 @@
     <ClInclude Include="Viewport.h">
       <Filter>头文件\Bindable</Filter>
     </ClInclude>
+    <ClInclude Include="cnpy.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="Project1.rc">
@@ -770,5 +776,6 @@
     <None Include="PShadow_Static.hlsli">
       <Filter>shader\headfile</Filter>
     </None>
+    <None Include="hw3d.args.json" />
   </ItemGroup>
 </Project>

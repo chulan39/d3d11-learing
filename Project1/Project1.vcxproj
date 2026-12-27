@@ -175,6 +175,7 @@
     <ClCompile Include="Chilitimer.cpp" />
     <ClCompile Include="ChiliUtil.cpp" />
     <ClCompile Include="ChiliXM.cpp" />
+    <ClCompile Include="cnpy.cpp" />
     <ClCompile Include="CubeTexture.cpp" />
     <ClCompile Include="DepthStencil.cpp" />
     <ClCompile Include="Drawable.cpp" />
@@ -266,6 +267,7 @@
     <ClInclude Include="ChiliWin.h" />
     <ClInclude Include="ChiliWRL.h" />
     <ClInclude Include="ChiliXM.h" />
+    <ClInclude Include="cnpy.h" />
     <ClInclude Include="Color.h" />
     <ClInclude Include="ConditionalNoexcept.h" />
     <ClInclude Include="ConstantBuffers.h" />
@@ -586,6 +588,7 @@
     </FxCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="hw3d.args.json" />
     <None Include="PShadow.hlsli" />
     <None Include="PShadow_Dynamic.hlsli" />
     <None Include="PShadow_Static.hlsli" />
