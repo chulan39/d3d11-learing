@@ -6,12 +6,12 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 
 | 项目 | 记录 |
 | --- | --- |
-| 最近更新 | 2026-12-27 |
+| 最近更新 | 2026-12-28 |
 | 学习方式 | 跟随 GitHub 课程，学习者亲自编写和修改代码 |
 | 课程位置 | 尚未提供课程链接、章节及视频时间点 |
-| 上次学习停点 | 已验证独立安装的 Python 3.15 与 NumPy 2.5.5 能运行学习者修正后的脚本，读取 test.npy |
-| 待排查问题 | 逐像素方案的摩尔纹疑为自阴影，待对照验证；回退后仍使用顶点径向深度；天空盒 VS 已补回，旧路径的 ShadowDepth usage 转发仍遗漏 |
-| 下一步 | 可继续追踪 cnpy::npy_save 的文件头和数据布局，或按上次计划验证阴影偏差与摩尔纹 |
+| 上次学习停点 | 已讲解浮点 Cubemap 的单面 NPY 导出和从投影深度提取斜率偏差的过程 |
+| 待排查问题 | 空白面清零会使正距离比较失败；单面读回及 R32_FLOAT 导出已接入，实际 NPY 和画面待验证；旧路径的 ShadowDepth usage 转发仍遗漏 |
+| 下一步 | 检查无几何区域的清除值，导出六面 NPY，观察偏差对自阴影和接触阴影的影响 |
 
 ## 学习基础与关注点
 
@@ -63,3 +63,5 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 | 2026-12-27 | VS Code 中读取 test.npy | 已讲解用 Python 标准库 struct 读取当前文件及通过选定的解释器安装 NumPy，Python 运行待验证 | 对照 TestNumpy 写入值 |
 | 2026-12-27 | uv 虚拟环境与 VS Code | 已用 .local/.venv 的 Python 和 NumPy 2.5.5 读取 test.npy，数组与 C++ 写入一致；外部 Python 脚本第 3 行路径缺少引号 | 学习者选择解释器并修正路径后验证 |
 | 2026-12-27 | Python 3.15 与 NumPy | 已用独立安装的 Python 运行修正后的脚本，输出 3×2 int32 数组，与 TestNumpy 一致 | VS Code 可选择 Python315 解释器 |
+| 2026-12-28 | 5ce1ee4 与 RenderTarget 未提交改动 | 已讲解 DSV 负责遮挡、RTV 保存距离、SRV 采样及 Staging 读回；反汇编确认 Position 寄存器匹配和 SV_TARGET 输出 | 验证空白区域与单面读回 |
+| 2026-12-28 | ShadowMappingPass 与 RenderTarget 新改动 | 已讲解 dumpFlag、单面读回和 NPY 形状、投影斜率偏差及光照衰减；已核对 VS/PS 字节码签名，尚无新阴影 NPY | 检查导出与实际画面 |

@@ -38,7 +38,8 @@ namespace Rgph
 			AddBind(Stencil::Resolve(gfx, Stencil::Mode::Off));
 			AddBind(Blender::Resolve(gfx, false));
 			AddBind(std::make_shared<Viewport>(gfx, (float)size, (float)size));
-			AddBind(std::make_shared<Bind::Rasterizer>(gfx, false));
+			AddBind(std::make_shared<Bind::ShadowRasterizer>(gfx, 0, 20.0f, 1.0f));
+			//AddBind( std::make_shared<Bind::Rasterizer>( gfx,false ) );
 			RegisterSource(DirectBindableSource<Bind::CubeTargetTexture>::Make("map", pDepthCube));
 
 			DirectX::XMStoreFloat4x4(
@@ -78,20 +79,22 @@ namespace Rgph
 				auto rt = pDepthCube->GetRenderTarget(i);
 				rt->Clear(gfx);
 				depthStencil->Clear(gfx);
-				SetRenderTarget(std::move(rt));
+				SetRenderTarget(rt);
 				const auto lookAt = pos + XMLoadFloat3(&cameraDirections[i]);
 				gfx.SetCamera(XMMatrixLookAtLH(pos, lookAt, XMLoadFloat3(&cameraUps[i])));
 				RenderQueuePass::Execute(gfx);
+
+				if (dumpFlag)
+				{
+					rt->Dumpy(gfx, "Dumps\\shadow_map_" + std::to_string(i) + ".npy");
+				}
 			}
+
+			dumpFlag = false;
 		}
 		void DumpShadowMap(Graphics& gfx, const std::string& path) const
 		{
-			//for (size_t i = 0; i < 6; i++)
-			//{
-			//	auto d = pDepthCube->GetDepthBuffer(i);
-			//	d->ToSurface(gfx).Save(path + std::to_string(i) + ".png");
-			//	d->Dumpy(gfx, path + std::to_string(i) + ".npy");
-			//}
+			dumpFlag = true;
 		}
 	private:
 		void SetRenderTarget(std::shared_ptr<Bind::RenderTarget> rt) const
@@ -104,5 +107,6 @@ namespace Rgph
 		DirectX::XMFLOAT4X4 projection;
 		std::vector<DirectX::XMFLOAT3> cameraDirections{ 6 };
 		std::vector<DirectX::XMFLOAT3> cameraUps{ 6 };
+		mutable bool dumpFlag = false;
 	};
 }
