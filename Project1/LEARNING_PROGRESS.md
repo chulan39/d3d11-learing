@@ -9,9 +9,9 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 | 最近更新 | 2026-12-28 |
 | 学习方式 | 跟随 GitHub 课程，学习者亲自编写和修改代码 |
 | 课程位置 | 尚未提供课程链接、章节及视频时间点 |
-| 上次学习停点 | 已讲解浮点 Cubemap 的单面 NPY 导出和从投影深度提取斜率偏差的过程 |
-| 待排查问题 | 空白面清零会使正距离比较失败；单面读回及 R32_FLOAT 导出已接入，实际 NPY 和画面待验证；旧路径的 ShadowDepth usage 转发仍遗漏 |
-| 下一步 | 检查无几何区域的清除值，导出六面 NPY，观察偏差对自阴影和接触阴影的影响 |
+| 上次学习停点 | 已讲解从二维 3×3 PCF 切换到单次 Cubemap 比较采样后阴影锯齿的原因及方向偏移方案 |
+| 待排查问题 | 八个相关 PS 字节码均仅含一次 Cubemap 比较采样，锯齿与多点过滤效果待运行验证；旧路径的 ShadowDepth usage 转发仍遗漏 |
+| 下一步 | 固定视角对比单次与 3×3 Cubemap PCF，观察边缘、接触阴影和跨面接缝 |
 
 ## 学习基础与关注点
 
@@ -65,3 +65,5 @@ Work 与 Codex 共用此文件。开始前先读同目录的 [AGENTS.md](AGENTS.
 | 2026-12-27 | Python 3.15 与 NumPy | 已用独立安装的 Python 运行修正后的脚本，输出 3×2 int32 数组，与 TestNumpy 一致 | VS Code 可选择 Python315 解释器 |
 | 2026-12-28 | 5ce1ee4 与 RenderTarget 未提交改动 | 已讲解 DSV 负责遮挡、RTV 保存距离、SRV 采样及 Staging 读回；反汇编确认 Position 寄存器匹配和 SV_TARGET 输出 | 验证空白区域与单面读回 |
 | 2026-12-28 | ShadowMappingPass 与 RenderTarget 新改动 | 已讲解 dumpFlag、单面读回和 NPY 形状、投影斜率偏差及光照衰减；已核对 VS/PS 字节码签名，尚无新阴影 NPY | 检查导出与实际画面 |
+| 2026-12-28 | eea9471 后的未提交改动 | 已讲解六面 DSV、NullPixelShader、主轴投影深度、硬件偏差及 PNG 灰度转换；已核对现有 VS 和 Phong_PS 字节码 | 验证阴影和导出画面 |
+| 2026-12-28 | PShadow_Static.hlsli 阴影锯齿 | 已对照 f1eec52 的 3×3 PCF 与现有八个 PS 字节码，讲解 Cubemap 面内方向偏移与固定比较深度 | 学习者实现并验证多点采样 |
