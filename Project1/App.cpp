@@ -80,59 +80,29 @@ void App::HandleInput(float dt)
 	}
 	if (!wnd.CursorEnabled())//控制位置
 	{
-		if (wnd.kbd.KeyIsPressed(VK_SHIFT))
+		if (wnd.kbd.KeyIsPressed('W'))
 		{
-			if (wnd.kbd.KeyIsPressed('W'))
-			{
-				cameras->Translate({ 0.0f,0.0f,dt * cameras->speedFactor });
-			}
-			if (wnd.kbd.KeyIsPressed('A'))
-			{
-				cameras->Translate({ -dt * cameras->speedFactor,0.0f,0.0f });
-			}
-			if (wnd.kbd.KeyIsPressed('S'))
-			{
-				cameras->Translate({ 0.0f,0.0f,-dt * cameras->speedFactor });
-			}
-			if (wnd.kbd.KeyIsPressed('D'))
-			{
-				cameras->Translate({ dt * cameras->speedFactor,0.0f,0.0f });
-			}
-			if (wnd.kbd.KeyIsPressed(VK_SPACE))
-			{
-				cameras->Translate({ 0.0f,dt * cameras->speedFactor,0.0f });
-			}
-			if (wnd.kbd.KeyIsPressed(VK_CONTROL))
-			{
-				cameras->Translate({ 0.0f,-dt * cameras->speedFactor,0.0f });
-			}
+			cameras->Translate({ 0.0f,0.0f,dt * cameras->speedFactor });
 		}
-		else
+		if (wnd.kbd.KeyIsPressed('A'))
 		{
-			if (wnd.kbd.KeyIsPressed('W'))
-			{
-				cameras->Translate({ 0.0f,0.0f,dt });
-			}
-			if (wnd.kbd.KeyIsPressed('A'))
-			{
-				cameras->Translate({ -dt,0.0f,0.0f });
-			}
-			if (wnd.kbd.KeyIsPressed('S'))
-			{
-				cameras->Translate({ 0.0f,0.0f,-dt });
-			}
-			if (wnd.kbd.KeyIsPressed('D'))
-			{
-				cameras->Translate({ dt,0.0f,0.0f });
-			}
-			if (wnd.kbd.KeyIsPressed(VK_SPACE))
-			{
-				cameras->Translate({ 0.0f,dt,0.0f });
-			}
-			if (wnd.kbd.KeyIsPressed(VK_CONTROL))
-			{
-				cameras->Translate({ 0.0f,-dt,0.0f });
-			}
+			cameras->Translate({ -dt * cameras->speedFactor,0.0f,0.0f });
+		}
+		if (wnd.kbd.KeyIsPressed('S'))
+		{
+			cameras->Translate({ 0.0f,0.0f,-dt * cameras->speedFactor });
+		}
+		if (wnd.kbd.KeyIsPressed('D'))
+		{
+			cameras->Translate({ dt * cameras->speedFactor,0.0f,0.0f });
+		}
+		if (wnd.kbd.KeyIsPressed(VK_SPACE))
+		{
+			cameras->Translate({ 0.0f,dt * cameras->speedFactor,0.0f });
+		}
+		if (wnd.kbd.KeyIsPressed(VK_CONTROL))
+		{
+			cameras->Translate({ 0.0f,-dt * cameras->speedFactor,0.0f });
 		}
 		while (const auto delta = wnd.mouse.ReadRawDelta())//控制视角方向
 		{
@@ -144,12 +114,60 @@ void App::HandleInput(float dt)
 	}
 }
 
+void App::Handle(float dt)
+{
+	if (!wnd.CursorEnabled() || !wnd.Gfx().IsImguiEnabled())
+	{
+		orbitCamera = nullptr;
+		return;
+	}
+
+	const auto& io = ImGui::GetIO();
+	auto& camera = cameras.GetActiveCamera();
+
+	if (!ImGui::IsMouseDown(2) || orbitCamera != &camera)
+	{
+		orbitCamera = nullptr;
+	}
+
+	if (ImGui::IsMouseClicked(2) && !io.WantCaptureMouse)
+	{
+		orbitPivot = camera.GetOrbitPivot(sceneCenter);
+		orbitCamera = &camera;
+		return;
+	}
+
+	if (orbitCamera && !io.WantCaptureMouse &&
+		(io.MouseDelta.x != 0.0f || io.MouseDelta.y != 0.0f))
+	{
+		orbitCamera->Orbit(orbitPivot, -io.MouseDelta.x, -io.MouseDelta.y);
+	}
+
+	if (focusCamera != &camera || ImGui::IsMouseDown(2))
+	{
+		focusCamera = nullptr;
+	}
+
+	if (!io.WantCaptureKeyboard && !ImGui::IsMouseDown(2) &&
+		ImGui::IsKeyPressed('F', false))
+	{
+		focusCamera = &camera;
+	}
+
+	if (focusCamera && !focusCamera->FocusStep(sceneCenter, dt))
+	{
+		focusCamera = nullptr;
+	}
+}
+
 void App::DoFrame(float dt)
 {
-	wnd.Gfx().BeginFrame( 0.07f,0.0f,0.12f );
+	wnd.Gfx().BeginFrame( 0.07f,0.0f,0.12f );//此句已无法实际修改清屏颜色，目前由BufferClearPass处理
+	Handle(dt);
 	light.Bind(wnd.Gfx(), cameras->GetMatrix());
 	rg.BindMainCamera(cameras.GetActiveCamera());
-		
+
+	//绘制物体，描边等	
 	light.Submit(Chan::main);
 	cube.Submit(Chan::main);
 	sponza.Submit(Chan::main);
@@ -158,6 +176,7 @@ void App::DoFrame(float dt)
 	nano.Submit(Chan::main);
 	cameras.Submit(Chan::main);
 
+	//绘制阴影
 	sponza.Submit(Chan::shadow);
 	cube.Submit(Chan::shadow);
 	cube2.Submit(Chan::shadow);

@@ -20,6 +20,9 @@ public:
 	void SpawnControlWidgets(Graphics& gfx) noexcept;
 	void Reset(Graphics& gfx) noexcept;
 	void Rotate(float dx, float dy) noexcept;
+	void Orbit(const DirectX::XMFLOAT3& center, float dx, float dy) noexcept;
+	DirectX::XMFLOAT3 GetOrbitPivot(const DirectX::XMFLOAT3& sceneCenter) const noexcept;
+	bool FocusStep(const DirectX::XMFLOAT3& target, float dt) noexcept;
 	void Translate(DirectX::XMFLOAT3 translation) noexcept;
 	float speedFactor = 1.0f;
 	DirectX::XMFLOAT3 GetPos() const noexcept;
@@ -28,6 +31,7 @@ public:
 	void LinkTechniques(Rgph::RenderGraph& rg);
 	void Submit(size_t channel) const;
 private:
+	DirectX::XMVECTOR GetForward() const noexcept;
 	bool tethered;
 	std::string name;
 	DirectX::XMFLOAT3 homePos;

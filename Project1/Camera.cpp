@@ -2,6 +2,8 @@
 #include "imgui/imgui.h"
 #include "ChiliMath.h"
 #include "Graphics.h"
+#include <algorithm>
+#include <cmath>
 
 namespace dx = DirectX;
 
@@ -35,11 +37,7 @@ DirectX::XMMATRIX Camera::GetMatrix() const noexcept
 	//防止镜头不是面向模型时上下移动出现问题
 	using namespace dx;
 
-	const dx::XMVECTOR forwardBaseVector = XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f);//初始让摄像机面向+z方向
-	// apply the camera rotations to a base vector
-	const auto lookVector = XMVector3Transform(forwardBaseVector,
-		XMMatrixRotationRollPitchYaw(pitch, yaw, 0.0f)
-	);
+	const auto lookVector = GetForward();
 	// generate camera transform (applied to all objects to arrange them relative
 	// to camera position/orientation in world) from cam position and direction
 	// camera "top" always faces towards +Y (cannot do a barrel roll)
@@ -117,6 +115,94 @@ void Camera::Rotate(float dx, float dy) noexcept
 	proj.SetRotation(angles);
 }
 
+void Camera::Orbit(const DirectX::XMFLOAT3& center, float dx, float dy) noexcept
+{
+	if (tethered)
+	{
+		return;
+	}
+	const auto target = dx::XMLoadFloat3(&center);
+	const auto eye = dx::XMLoadFloat3(&pos);
+	const auto toCenter = dx::XMVectorSubtract(target, eye);
+	const float radius = dx::XMVectorGetX(dx::XMVector3Length(toCenter));
+	if (radius < 0.001f)
+	{
+		return;
+	}
+
+	dx::XMFLOAT3 offset;
+	dx::XMStoreFloat3(&offset, toCenter);
+	const float horizontal = std::hypot(offset.x, offset.z);
+	if (horizontal > 0.001f)
+	{
+		yaw = std::atan2(offset.x, offset.z);
+	}
+	pitch = std::atan2(-offset.y, horizontal);
+	Rotate(dx, dy);
+
+	const auto forward = GetForward();
+	dx::XMFLOAT3 newPos;
+	dx::XMStoreFloat3(&newPos, dx::XMVectorSubtract(target , dx::XMVectorScale(forward , radius)));
+	SetPos(newPos);
+}
+//计算临时中心
+DirectX::XMFLOAT3 Camera::GetOrbitPivot(const DirectX::XMFLOAT3& sceneCenter) const noexcept
+{
+	const auto eye = dx::XMLoadFloat3(&pos);
+	const auto center = dx::XMLoadFloat3(&sceneCenter);
+	const auto offset = dx::XMVectorSubtract(center, eye);
+
+	const float distance = dx::XMVectorGetX(dx::XMVector3Length(offset));
+	const float radius = std::max(distance, 1.0f);
+
+	dx::XMFLOAT3 pivot;
+	dx::XMStoreFloat3(&pivot, dx::XMVectorAdd(
+		eye, dx::XMVectorScale(GetForward(), radius)
+	));
+	return pivot;
+}
+//聚焦中心
+bool Camera::FocusStep(const DirectX::XMFLOAT3& target, float dt) noexcept
+{
+	if (tethered)
+	{
+		return false;
+	}
+
+	const float x = target.x - pos.x;
+	const float y = target.y - pos.y;
+	const float z = target.z - pos.z;
+	const float horizontal = std::hypot(x, z);
+
+	if (std::hypot(horizontal, y) < 0.001f)
+	{
+		return false;
+	}
+
+	const float targetYaw = horizontal > 0.001f ? std::atan2(x, z) : yaw;
+	const float pitchLimit = 0.995f * PI / 2.0f;
+	const float targetPitch = std::clamp(
+		std::atan2(-y, horizontal), -pitchLimit, pitchLimit
+	);
+
+	const float yawError = wrap_angle(targetYaw - yaw);
+	const float pitchError = targetPitch - pitch;
+
+	const bool done = std::abs(yawError) < 0.001f &&
+		std::abs(pitchError) < 0.001f;
+
+	const float alpha = done ? 1.0f : 1.0f - std::exp(-12.0f * dt);
+
+	yaw = wrap_angle(yaw + yawError * alpha);
+	pitch += pitchError * alpha;
+
+	const dx::XMFLOAT3 angles{ pitch, yaw, 0.0f };
+	indicator.SetRotation(angles);
+	proj.SetRotation(angles);
+
+	return !done;
+}
+
 void Camera::Translate(DirectX::XMFLOAT3 translation) noexcept
 {
 	if (!tethered)
@@ -169,4 +255,12 @@ void Camera::Submit(size_t channels) const
 	{
 		proj.Submit(channels);
 	}
+}
+
+dx::XMVECTOR Camera::GetForward() const noexcept
+{
+	return dx::XMVector3TransformNormal(
+		dx::XMVectorSet(0.0f, 0.0f, 1.0f, 0.0f),
+		dx::XMMatrixRotationRollPitchYaw(pitch, yaw, 0.0f)
+	);
 }

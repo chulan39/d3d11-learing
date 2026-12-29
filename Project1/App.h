@@ -19,6 +19,7 @@ public:
 private:
 	void DoFrame(float dt);
 	void HandleInput(float dt);
+	void Handle(float dt);
 	void ShowImguiDemoWindow();
 private:
 	std::string commandLine;
@@ -30,6 +31,10 @@ private:
 	ChiliTimer timer;
 	float speed_factor = 1.0f;
 	CameraContainer cameras;
+	const DirectX::XMFLOAT3 sceneCenter{ 0.0f, 6.0f, 3.5f };
+	DirectX::XMFLOAT3 orbitPivot{};
+	Camera* orbitCamera = nullptr;
+	Camera* focusCamera = nullptr;
 	PointLight light;
 	TestCube cube{ wnd.Gfx(),4.0f };
 	TestCube cube2{ wnd.Gfx(),4.0f };
